@@ -10,7 +10,7 @@ This is **normal** for hobby/community projects—we’d rather spend time impro
 
 ### 1. Download the Latest Release
 
-* Go to the [[RClone Manager Releases page](https://github.com/RClone-Manager/rclone-manager/releases)](https://github.com/RClone-Manager/rclone-manager/releases).
+* Go to the [[RClone Manager Releases page](https://github.com/RClone-Manager/rclone-manager/releases)].
 * Download the `.dmg` or `.zip` file for macOS.
 
 ### 2. Move the App to Applications
@@ -75,19 +75,19 @@ To verify:
 shasum -a 256 RClone.Manager_x64.dmg
 ```
 
-Compare the output with the checksum on the [[releases page](https://github.com/RClone-Manager/rclone-manager/releases)](https://github.com/RClone-Manager/rclone-manager/releases).
+Compare the output with the checksum on the [[releases page](https://github.com/RClone-Manager/rclone-manager/releases)].
 
 ---
 
 ## 💡 Community & Trust
 
-* RClone Manager is **open-source**—you can [[review the code](https://github.com/RClone-Manager/rclone-manager)](https://github.com/RClone-Manager/rclone-manager).
-* If you downloaded from our [[official releases](https://github.com/RClone-Manager/rclone-manager/releases)](https://github.com/RClone-Manager/rclone-manager/releases), you’re safe.
-* Want to see the app notarized in the future? Consider contributing or [[supporting the project](https://github.com/RClone-Manager/rclone-manager)](https://github.com/RClone-Manager/rclone-manager).
+* RClone Manager is **open-source**—you can [[review the code](https://github.com/RClone-Manager/rclone-manager)].
+* If you downloaded from our [[official releases](https://github.com/RClone-Manager/rclone-manager/releases)], you’re safe.
+* **Don’t trust prebuilt apps?** You can [build RClone Manager yourself](https://github.com/RClone-Manager/rclone-manager#building-from-source) and run it locally..
 
 ---
 
 ## 🛠 Troubleshooting
 
 * See [Troubleshooting: macOS](Troubleshooting-macOS) for more help.
-* Or [[open an issue](https://github.com/RClone-Manager/rclone-manager/issues)](https://github.com/RClone-Manager/rclone-manager/issues) if you get stuck.
+* Or [[open an issue](https://github.com/RClone-Manager/rclone-manager/issues)] if you get stuck.
