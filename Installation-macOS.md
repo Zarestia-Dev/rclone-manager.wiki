@@ -22,9 +22,9 @@ This is **normal** for hobby/community projects—we’d rather spend time impro
 
 When you open the app for the first time, you may see:
 
-> "**RClone Manager.app** can't be opened because it is from an unidentified developer."
-> or
-> "**RClone Manager.app** is damaged and can’t be opened."
+>"**RClone Manager.app** can't be opened because it is from an unidentified developer."
+>or
+>"**RClone Manager.app** is damaged and can’t be opened."
 
 **Why does this happen?**
 Because the app isn’t “notarized” by Apple. It does **not** mean the app is unsafe.
@@ -72,7 +72,7 @@ We publish **SHA256 checksums** for all releases.
 To verify:
 
 ```sh
-shasum -a 256 RClone.Manager_x64.dmg
+shasum -a 256  RClone.Manager_<version>_x64.dmg 
 ```
 
 Compare the output with the checksum on the [[releases page](https://github.com/RClone-Manager/rclone-manager/releases)].
