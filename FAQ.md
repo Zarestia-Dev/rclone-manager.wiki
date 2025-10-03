@@ -18,10 +18,6 @@ RClone Manager is a modern, user-friendly desktop application that provides a gr
 
 RClone Manager supports Windows 10/11 (x64 and ARM64), macOS 10.15+ (Intel and Apple Silicon), and modern Linux distributions (x64 and ARM64). We provide installers, AppImages, and packages for different platforms.
 
-Here’s a clean FAQ entry template you can use as a **top-style** item for your FAQ section:
-
----
-
 ### Why does macOS show RClone Manager as “damaged” or block it from opening?
 **Category:** installation
 **Tags:** macOS, Gatekeeper, notarization
