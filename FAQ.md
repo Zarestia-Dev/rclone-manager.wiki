@@ -134,7 +134,3 @@ If you can't find the answer to your question here, try these resources:
 - **[Report Issues](https://github.com/RClone-Manager/rclone-manager/issues)** - Found a bug? Report it here
 - **[Documentation](https://github.com/RClone-Manager/rclone-manager/wiki)** - Comprehensive guides and tutorials
 - **[rclone Documentation](https://rclone.org/docs/)** - Official rclone documentation for advanced features
-
----
-
-*Made with ❤️ by the RClone Manager Team*
