@@ -1,7 +1,6 @@
 * [🏠 Home](Home)
 * [🚀 Getting Started](Getting-Started)
   * [Installation](Installation)
-
     * [macOS](Installation-macOS)
     * [Windows](Installation-Windows)
     * [Linux](Installation-Linux)
@@ -12,7 +11,6 @@
 * [📦 Integrations](Integrations)
 * [❓ FAQ](FAQ)
 * [🛠 Troubleshooting](Troubleshooting)
-
   * [General](Troubleshooting-General)
   * [macOS](Troubleshooting-macOS)
   * [Windows](Troubleshooting-Windows)
