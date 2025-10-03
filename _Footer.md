@@ -1,3 +1,4 @@
 <p align="center">
-  <sub>💡 Built with Rust + Angular + Tauri — powered by the community.</sub>
+  Made with ❤️ by the RClone Manager Team<br>
+  <sub>Powered by Rclone | Built with Angular & Tauri</sub>
 </p>
