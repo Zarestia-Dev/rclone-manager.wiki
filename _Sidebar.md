@@ -6,6 +6,7 @@
     * [Linux](Installation-Linux)
   * [Configuration](Configuration)
   * [Building from Source](Building)
+  * [Packaging](Packaging)
 * [📚 Usage Guide](Usage)
 * [💡 Tips & Tricks](Tips-and-Tricks)
 * [📦 Integrations](Integrations)
