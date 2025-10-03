@@ -23,7 +23,7 @@ Here’s a clean FAQ entry template you can use as a **top-style** item for your
 ---
 
 ### Why does macOS show RClone Manager as “damaged” or block it from opening?
-**Category:** Installation & Security
+**Category:** installation
 **Tags:** macOS, Gatekeeper, notarization
 
 Currently, **RClone Manager is not notarized or signed with an Apple developer certificate**. Since this is a free and open-source project released under the **GPL-3 (or later)** license, we do not pay the **$99/year fee** that Apple requires for notarization.
