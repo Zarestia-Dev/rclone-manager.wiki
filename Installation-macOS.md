@@ -45,7 +45,7 @@ xattr -rd com.apple.quarantine "/Applications/RClone Manager.app"
 
 ---
 
-## 🍺 Method 2 – Install via [Homebrew](https://brew.sh/) (Advanced users)
+## 🍺 Method 2 – Install via [Homebrew](https://brew.sh/) (Not added yet)
 
 If you use [Homebrew](https://brew.sh/), you can install RClone Manager with our official tap:
 
