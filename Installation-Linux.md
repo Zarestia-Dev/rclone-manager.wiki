@@ -137,7 +137,7 @@ but if you want to use certain features (like mounting or startup on login), you
 
 You can do this using:
 
-* **[Flatseal (GUI)](https://flathub.org/apps/com.github.tchx84.Flatseal)** — *recommended*, or
+* **[Flatseal (GUI)](https://flathub.org/apps/com.github.tchx84.Flatseal)** ~ *recommended*, or
 * **Command line** (see below)
 
 ---
