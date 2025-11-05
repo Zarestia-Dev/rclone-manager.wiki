@@ -354,6 +354,5 @@ rm -rf ~/.var/app/io.github.zarestia_dev.rclone-manager/
 
 ## 💬 Getting Help
 
-* 💭 **[GitHub Discussions](https://github.com/Zarestia-Dev/rclone-manager/discussions)** — Ask questions
 * 🐞 **[Issue Tracker](https://github.com/Zarestia-Dev/rclone-manager/issues)** — Report bugs
 * 📚 **[Documentation Wiki](https://github.com/Zarestia-Dev/rclone-manager/wiki)** — Guides and tutorials
