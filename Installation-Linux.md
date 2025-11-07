@@ -266,58 +266,6 @@ RClone Manager installs missing dependencies automatically, but you can pre-inst
 
 ---
 
-## 🧰 Troubleshooting
-
-### AppImage doesn’t run
-
-* Install FUSE:
-
-  ```bash
-  sudo apt install libfuse2   # or libfuse3
-  ```
-* Run from terminal for logs:
-
-  ```bash
-  ./RClone.Manager-*.AppImage
-  ```
-
-### Mount fails (native)
-
-* Check FUSE:
-
-  ```bash
-  fusermount3 --version
-  ```
-* Add yourself to `fuse` group:
-
-  ```bash
-  sudo usermod -aG fuse $USER
-  ```
-
-### Mount fails (Flatpak)
-
-* Check Flatpak permissions & version (`>= 1.10.0`)
-* View logs:
-
-  ```bash
-  flatpak run io.github.zarestia_dev.rclone-manager
-  ```
-
-### Startup doesn’t work (Flatpak)
-
-* Ensure filesystem access to `~/.config/autostart/`
-* Check:
-
-  ```bash
-  ls ~/.config/autostart/
-  ```
-
-### Permission denied
-
-* Recheck Flatpak permissions with Flatseal or CLI
-
----
-
 ## 🧹 Uninstallation
 
 ### AppImage
@@ -353,6 +301,8 @@ rm -rf ~/.var/app/io.github.zarestia_dev.rclone-manager/
 ---
 
 ## 💬 Getting Help
+---
 
-* 🐞 **[Issue Tracker](https://github.com/Zarestia-Dev/rclone-manager/issues)** — Report bugs
-* 📚 **[Documentation Wiki](https://github.com/Zarestia-Dev/rclone-manager/wiki)** — Guides and tutorials
+* 🧰 **[Troubleshoot Guide](https://github.com/Zarestia-Dev/rclone-manager/wiki/Troubleshooting-Linux)**
+* 🐞 **[Issue Tracker](https://github.com/Zarestia-Dev/rclone-manager/issues)**
+* 📚 **[Documentation Wiki](https://github.com/Zarestia-Dev/rclone-manager/wiki)**
