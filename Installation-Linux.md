@@ -2,41 +2,45 @@
 
 This guide covers various methods to install **RClone Manager** on Linux systems.
 
+**Quick Navigation:**
+* [AppImage (Universal)](#-appimage-universal---recommended) ⭐ Recommended
+* [Debian/Ubuntu (.deb)](#-debianubuntu-deb)
+* [Fedora/RHEL/openSUSE (.rpm)](#-fedora--rhel--opensuse-rpm)
+* [Arch Linux (AUR)](#-arch-linux-aur)
+* [Flatpak (Sandboxed)](#-flatpak-sandboxed)
+* [Dependencies](#%EF%B8%8F-dependencies)
+* [Uninstallation](#-uninstallation)
+
 ---
 
 ## 🚀 Quick Start
 
-**Recommended for most users:**
-Download the `.AppImage` from the **[Releases Page](https://github.com/Zarestia-Dev/rclone-manager/releases)**.
-✅ No installation required — works on any distribution.
+**New to Linux or unsure which to choose?**
+
+Download the **AppImage** from the **[Releases Page](https://github.com/Zarestia-Dev/rclone-manager/releases)**.
+
+✅ Works on all distributions • No installation needed • Just download and run
 
 ---
 
 ## 📦 Installation Methods
 
-### 🧱 AppImage (Universal - Recommended)
+### 🧱 AppImage (Universal) - Recommended
 
-The AppImage format works on **all Linux distributions** without installation.
+Works on **all Linux distributions** without installation or root access.
 
-1. Download the `.AppImage` file from the [Releases Page](https://github.com/Zarestia-Dev/rclone-manager/releases)
-2. Make it executable:
+**Steps:**
 
+1. Download `.AppImage` from [Releases](https://github.com/Zarestia-Dev/rclone-manager/releases)
+2. Make executable and run:
    ```bash
-   chmod +x RClone.Manager-<version>-<arch>.AppImage
-   ```
-3. Run the application:
-
-   ```bash
-   ./RClone.Manager-<version>-<arch>.AppImage
+   chmod +x RClone.Manager-*.AppImage
+   ./RClone.Manager-*.AppImage
    ```
 
-**Optional:** For desktop integration:
-
-```bash
-# Some distributions prompt to integrate automatically
-# Or use AppImageLauncher:
-# https://github.com/TheAssassin/AppImageLauncher
-```
+**Desktop Integration (Optional):**
+- Some distributions prompt automatically
+- Or install [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) for menu entries
 
 ---
 
@@ -44,71 +48,47 @@ The AppImage format works on **all Linux distributions** without installation.
 
 For **Debian**, **Ubuntu**, **Linux Mint**, **Pop!_OS**, and derivatives.
 
-1. Download the `.deb` file from the [Releases Page](https://github.com/Zarestia-Dev/rclone-manager/releases)
-2. Install using `dpkg`:
+```bash
+# Download .deb from releases, then:
+sudo dpkg -i RClone.Manager-*.deb
+sudo apt-get install -f  # Fix dependencies if needed
 
-   ```bash
-   sudo dpkg -i RClone.Manager-<version>-<arch>.deb
-   ```
-3. Fix dependencies (if needed):
-
-   ```bash
-   sudo apt-get install -f
-   ```
-4. Launch:
-
-   ```bash
-   rclone-manager
-   ```
+# Launch
+rclone-manager
+```
 
 ---
 
 ### 🧩 Fedora / RHEL / openSUSE (`.rpm`)
 
-For **Fedora**, **RHEL**, **CentOS**, **openSUSE**, and similar distributions.
+For **Fedora**, **RHEL**, **CentOS**, **openSUSE**, and similar.
 
-1. Download the `.rpm` file from the [Releases Page](https://github.com/Zarestia-Dev/rclone-manager/releases)
+**Fedora/RHEL/CentOS:**
+```bash
+sudo dnf install ./RClone.Manager-*.rpm
+rclone-manager
+```
 
-2. Install using your package manager:
-
-   **Fedora/RHEL/CentOS:**
-
-   ```bash
-   sudo dnf install ./RClone.Manager-<version>-<arch>.rpm
-   ```
-
-   **openSUSE:**
-
-   ```bash
-   sudo zypper install ./RClone.Manager-<version>-<arch>.rpm
-   ```
-
-3. Launch:
-
-   ```bash
-   rclone-manager
-   ```
+**openSUSE:**
+```bash
+sudo zypper install ./RClone.Manager-*.rpm
+rclone-manager
+```
 
 ---
 
 ### 🏗️ Arch Linux ([AUR](https://aur.archlinux.org/packages/rclone-manager))
 
-Available in the [AUR](https://aur.archlinux.org/packages/rclone-manager).
-
-**Stable:**
-
+**Using an AUR helper (recommended):**
 ```bash
+# Stable version
 yay -S rclone-manager
-```
 
-**Development (Git):**
-
-```bash
+# Development version (latest commits)
 yay -S rclone-manager-git
 ```
 
-**Manual:**
-
+**Manual installation:**
 ```bash
 git clone https://aur.archlinux.org/rclone-manager.git
 cd rclone-manager
@@ -117,150 +97,55 @@ makepkg -si
 
 ---
 
-## 📦 Flatpak Installation
+### 📦 Flatpak (Sandboxed)
 
-Flatpak runs RClone Manager in a **sandboxed environment**, ideal for **immutable systems** (e.g. Fedora Silverblue, VanillaOS).
+Flatpak runs RClone Manager in a **secure sandbox**, ideal for **immutable systems** (Fedora Silverblue, VanillaOS, etc.).
 
-### Installation
-
+**Installation:**
 ```bash
 flatpak install flathub io.github.zarestia_dev.rclone-manager
 ```
 
-### ⚙️ Optional Permissions (Flatpak Security Notice)
-
-Flatpak applications run in a **sandboxed environment** to improve security and privacy.
-By default, they **cannot access system files, external drives, or inter-process communication** unless explicitly granted.
-
-RClone Manager works fine without any extra permissions,
-but if you want to use certain features (like mounting or startup on login), you’ll need to grant limited access.
-
-You can do this using:
-
-* **[Flatseal (GUI)](https://flathub.org/apps/com.github.tchx84.Flatseal)** ~ *recommended*, or
-* **Command line** (see below)
-
----
-
-#### 🖥️ Method 1: Using Flatseal (Recommended)
-
-**Install Flatseal:**
-
+**Launch:**
 ```bash
-flatpak install flathub com.github.tchx84.Flatseal
+flatpak run io.github.zarestia_dev.rclone-manager
 ```
 
-**Configure (only if needed):**
-
-1. Open **Flatseal** → select **RClone Manager**
-2. To enable **mount operations**, under **Session Bus → Talk**, add:
-
-   ```
-   org.freedesktop.Flatpak
-   ```
-3. To enable **“Start on system startup”**, under **Filesystem**, add:
-
-   ```
-   ~/.config/autostart:create
-   ```
-
-   *(or optionally enable “All user files” for broader access)*
-4. Restart RClone Manager to apply changes.
-
----
-
-#### 💻 Method 2: Command Line
-
-Use these commands only if you want to enable certain features.
-
-**For mount operations:**
-
-```bash
-flatpak override --user io.github.zarestia_dev.rclone-manager \
-  --talk-name=org.freedesktop.Flatpak
-```
-
-**For startup on login:**
-
-```bash
-flatpak override --user io.github.zarestia_dev.rclone-manager \
-  --filesystem=~/.config/autostart:create
-```
-
-**Optional – broader access (not recommended unless necessary):**
-
-```bash
-flatpak override --user io.github.zarestia_dev.rclone-manager \
-  --filesystem=home
-```
-
-> 📝 **Note:**
-> Flatpak limits app access to protect your data.
-> `--filesystem=home` grants full access to your user files, while
-> `~/.config/autostart:create` provides only what’s needed for startup functionality.
-
----
-
-### 🔍 Verify Permissions
-
-To check which permissions have been granted:
-
-```bash
-flatpak override --user --show io.github.zarestia_dev.rclone-manager
-```
-
-Look for:
-
-* `org.freedesktop.Flatpak` → under **[Session Bus Policy]**
-* `~/.config/autostart:create` or `home` → under **[Context]**
-
----
-
-### 🧾 Summary of Optional Permissions
-
-| Permission                   | Purpose                             | Used For                    |
-| ---------------------------- | ----------------------------------- | --------------------------- |
-| `org.freedesktop.Flatpak`    | Communicates with host for mounting | Mount operations (optional) |
-| `~/.config/autostart:create` | Allows creating autostart entries   | Startup on login (optional) |
-| `home`                       | Grants access to all user files     | Broader access (optional)   |
+> **⚠️ Need mount support or startup on login?**  
+> See the [Flatpak Permissions Guide](https://github.com/Zarestia-Dev/rclone-manager/wiki/Troubleshooting-Linux#-issue-2-permission-errors-flatpak-security) in Troubleshooting.
 
 ---
 
 ## ⚙️ Dependencies
 
-RClone Manager installs missing dependencies automatically, but you can pre-install them:
+RClone Manager can install missing dependencies automatically during first run.
 
 ### Required
+- **Rclone** - Installed automatically via setup wizard, or [install manually](https://rclone.org/downloads/)
 
-* **Rclone** → [Install manually](https://rclone.org/downloads/) or via app setup.
-
-### For Mounting
-
-* **FUSE 3**
-
+### For Mount Operations
+- **FUSE 3**
   ```bash
   # Debian/Ubuntu
   sudo apt install fuse3
-
-  # Fedora
+  
+  # Fedora/RHEL
   sudo dnf install fuse3
-
-  # Arch
+  
+  # Arch Linux
   sudo pacman -S fuse3
   ```
 
 ### Optional
-
-* **7-Zip** (for encrypted backups)
-
+- **7-Zip** (for encrypted backups)
   ```bash
   # Debian/Ubuntu
   sudo apt install p7zip-full
-
-  # Fedora
+  
+  # Fedora/RHEL
   sudo dnf install p7zip p7zip-plugins
-
-  # Arch
+  
+  # Arch Linux
   sudo pacman -S p7zip
   ```
 
@@ -269,40 +154,42 @@ RClone Manager installs missing dependencies automatically, but you can pre-inst
 ## 🧹 Uninstallation
 
 ### AppImage
+```bash
+# Simply delete the .AppImage file
+rm RClone.Manager-*.AppImage
 
-Delete the `.AppImage`
-Config stored in: `~/.config/rclone-manager/`
+# Remove config (optional)
+rm -rf ~/.config/rclone-manager/
+```
 
 ### Debian/Ubuntu
-
 ```bash
 sudo apt remove rclone-manager
 ```
 
-### Fedora/RHEL
-
+### Fedora/RHEL/openSUSE
 ```bash
-sudo dnf remove rclone-manager
+sudo dnf remove rclone-manager    # Fedora/RHEL
+sudo zypper remove rclone-manager # openSUSE
 ```
 
 ### Arch Linux
-
 ```bash
 yay -Rns rclone-manager
 ```
 
 ### Flatpak
-
 ```bash
 flatpak uninstall io.github.zarestia_dev.rclone-manager
+
+# Remove all app data (optional)
 rm -rf ~/.var/app/io.github.zarestia_dev.rclone-manager/
 ```
 
 ---
 
-## 💬 Getting Help
----
+## 💬 Need Help?
 
-* 🧰 **[Troubleshoot Guide](https://github.com/Zarestia-Dev/rclone-manager/wiki/Troubleshooting-Linux)**
-* 🐞 **[Issue Tracker](https://github.com/Zarestia-Dev/rclone-manager/issues)**
-* 📚 **[Documentation Wiki](https://github.com/Zarestia-Dev/rclone-manager/wiki)**
+- 🧰 **[Linux Troubleshooting Guide](https://github.com/Zarestia-Dev/rclone-manager/wiki/Troubleshooting-Linux)** - Common issues & solutions
+- 🐞 **[Report Issues](https://github.com/Zarestia-Dev/rclone-manager/issues)** - Bug reports & feature requests
+- 📚 **[Documentation Wiki](https://github.com/Zarestia-Dev/rclone-manager/wiki)** - Full guides & tutorials
