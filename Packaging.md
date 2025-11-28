@@ -192,15 +192,13 @@ The repository includes two PKGBUILDs:
 **Runtime:**
 
 ```
-cairo, desktop-file-utils, gdk-pixbuf2, glib2, gtk3,
-hicolor-icon-theme, libsoup, pango, webkit2gtk-4.1, rclone
+cairo desktop-file-utils gdk-pixbuf2 glib2 gtk3 hicolor-icon-theme libsoup pango webkit2gtk-4.1 rclone
 ```
 
 **Build-time (PKGBUILD-git):**
 
 ```
-git, openssl, appmenu-gtk-module, libappindicator-gtk3,
-librsvg, cargo, pnpm, nodejs
+git openssl appmenu-gtk-module libappindicator-gtk3 librsvg cargo npm nodejs pkg-config zstd xz clang lld nss nspr
 ```
 
 **Optional:**
@@ -212,12 +210,19 @@ librsvg, cargo, pnpm, nodejs
 #### Build & Install
 
 ```bash
-# Clone repository
+# Clone repository (Stable)
 git clone https://github.com/RClone-Manager/rclone-manager.git
 cd rclone-manager
 
-# Build and install using PKGBUILD-git
-makepkg -si -p PKGBUILD-git
+# Build and install using PKGBUILD
+makepkg -si -p PKGBUILD
+
+# Clone repository (Git Version)
+git clone https://github.com/RClone-Manager/rclone-manager-git.git
+cd rclone-manager-git
+
+# Build and install using PKGBUILD
+makepkg -si -p PKGBUILD
 ```
 
 #### AUR Submission Notes
