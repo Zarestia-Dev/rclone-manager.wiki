@@ -4,7 +4,7 @@ If you are running into issues with RClone Manager, please select the category b
 
 ## 📂 Categories
 
-* **[General Issues](Troubleshooting-General)** * *Rclone binary not found, Connection refused, API/Port issues, Resetting the app.*
+* **[General Issues](Troubleshooting-General)** * *Currently there is no issue reported*
 * **[Windows Specific](Troubleshooting-Windows)** * *Currently there is no issue reported*
 * **[Linux Specific](Troubleshooting-Linux)** * * UI not showing, Flatpak problems.*
 * **[macOS Specific](Troubleshooting-macOS)** * *"App is damaged" errors, Security permissions*
