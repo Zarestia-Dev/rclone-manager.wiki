@@ -1,39 +1,46 @@
 # 🐧 Troubleshooting on Linux
 
-This page provides solutions to common issues you may encounter when running **RClone Manager** on Linux.
+This page provides solutions to common issues you may encounter when running **RClone Manager** on Linux systems.
 
 **Quick Links:**
-* [Issue 1: Appimage/Flatpak starting only in the top bar (WebKitGTK Bug)](https://github.com/Zarestia-Dev/rclone-manager/issues/13)
+
+* [Issue 1: AppImage/Flatpak starts only in the top bar (WebKitGTK Bug)](https://github.com/Zarestia-Dev/rclone-manager/issues/13)
+* [Issue 2: Permission Errors (Flatpak Sandbox)](https://github.com/Zarestia-Dev/rclone-manager/issues/52)
 
 ---
 
 ## 🧩 Issue 1: App Fails to Start or Freezes (WebKitGTK Compositing Bug)
 
-This is one of the most frequently reported issues on Linux systems using **WebKitGTK**, which **RClone Manager** depends on through **Tauri**.
+This is one of the most frequently reported issues on Linux setups using **WebKitGTK**, which **RClone Manager** depends on via **Tauri**.
 
 ### 🧠 Symptoms
 
-* **Crash at launch** with error: `Failed to create GBM buffer of size 949x1023: Invalid argument`
-* **Blank**, **transparent**, or **frozen** window at startup
-* The app hangs indefinitely with no visible UI
+* Crashes at launch with:
+
+  ```
+  Failed to create GBM buffer of size 949x1023: Invalid argument
+  ```
+* Window appears **blank**, **transparent**, or **frozen**
+* App hangs indefinitely with no visible UI
 
 ### ⚙️ Cause
 
-This problem originates from a **bug in WebKitGTK's hardware-accelerated compositing mode**. While most common on **Wayland compositors** (Hyprland, GNOME, Sway), it can also appear under **X11** depending on driver and GPU configurations.
+The issue is caused by a **bug in WebKitGTK’s hardware-accelerated compositing mode**.
+It is more common on **Wayland** (GNOME, Hyprland, Sway), but can also occur on **X11**, depending on GPU drivers.
 
-**Note:** Wayland itself is not the cause — the crash happens because WebKitGTK fails to create GPU buffers correctly under certain setups.
+> **Note:** Wayland is *not* the root cause. Crash happens because WebKitGTK fails to allocate GPU buffers correctly under certain configurations.
 
 ---
 
 ### 🧯 Solution: Disable GPU Compositing
 
-#### Quick Fix (Temporary)
+#### Temporary Fix
 
 ```bash
 WEBKIT_DISABLE_COMPOSITING_MODE=1 rclone-manager
 ```
 
-**If that doesn't work**, try forcing XWayland:
+If that does not resolve the issue, force XWayland:
 
 ```bash
 WEBKIT_DISABLE_COMPOSITING_MODE=1 GDK_BACKEND=x11 rclone-manager
@@ -41,124 +48,155 @@ WEBKIT_DISABLE_COMPOSITING_MODE=1 GDK_BACKEND=x11 rclone-manager
 
 ---
 
-### 💾 Making the Fix Permanent
+### 💾 Permanent Fix
 
-Choose the method that matches your installation:
+Choose the method based on your installation type:
 
-#### 🖥️ For System / AppImage / Native Installation
+---
 
-1. Locate your `.desktop` file at one of these locations:
+#### 🖥️ System Install / AppImage / Native (.deb / .rpm)
+
+1. Locate your `.desktop` file:
+
    * `/usr/share/applications/RClone Manager.desktop`
    * `~/.local/share/applications/RClone Manager.desktop`
 
-2. Open it in a text editor
+2. Edit the file and modify the **Exec** line to:
 
-3. Modify the **Exec** line to:
-   ```
-   Exec=env WEBKIT_DISABLE_COMPOSITING_MODE=1 rclone-manager
-   ```
+```
+Exec=env WEBKIT_DISABLE_COMPOSITING_MODE=1 rclone-manager
+```
 
-4. Save and relaunch from your application menu
+3. Save and restart the app from your launcher.
 
-#### 📦 For Flatpak Installation
+---
 
-**Step 1 - Test first (temporary):**
+#### 📦 Flatpak
+
+**Step 1 — Test first:**
+
 ```bash
 flatpak run --env=WEBKIT_DISABLE_COMPOSITING_MODE=1 io.github.zarestia_dev.rclone-manager
 ```
 
-**Step 2 - If it works, make it permanent:**
+**Step 2 — If it works, make it permanent:**
+
 ```bash
 flatpak override --user --env=WEBKIT_DISABLE_COMPOSITING_MODE=1 io.github.zarestia_dev.rclone-manager
 ```
 
-The app will now launch normally from your menu with the fix applied automatically.
+The fix will now apply automatically whenever you launch the app.
 
 ---
 
 ## 🔐 Issue 2: Permission Errors (Flatpak Security)
 
-Flatpak applications run in a sandboxed environment for security. **RClone Manager works fine without extra permissions**, but certain features require limited access.
+Flatpak uses strict sandboxing. **RClone Manager normally works without additional permissions**, but some features require extra access.
 
 ### 🧾 Permission Reference
 
-| Permission | What It Does | When You Need It |
-|------------|--------------|------------------|
-| `org.freedesktop.Flatpak` | Enables communication with host system | Required for mount operations |
-| `~/.config/autostart:create` | Allows creating autostart entries | Required for "Start on login" |
-| `home` | Access to all user files | Optional, broader access |
+| Permission                   | Description                                       | Required For                 |
+| ---------------------------- | ------------------------------------------------- | ---------------------------- |
+| `org.freedesktop.Flatpak`    | Allows talking to the Flatpak host service        | Mount operations             |
+| `~/.config/autostart:create` | Allows creating autostart entries                 | “Start on login” feature     |
+| `home`                       | Grants access to the user’s entire home directory | Mounting anywhere in `$HOME` |
 
 ---
 
-### ⚙️ Granting Permissions
+## ⚙️ Granting Permissions
 
-**Choose your preferred method:**
+Choose the method you prefer:
 
 ---
 
-#### 🖥️ Method A: Using Flatseal (GUI - Easier)
+### 🖥️ Method A: Flatseal (GUI — Recommended)
 
 **1. Install Flatseal:**
+
 ```bash
 flatpak install flathub com.github.tchx84.Flatseal
 ```
 
-**2. Configure permissions:**
-* Open **Flatseal** → Select **RClone Manager**
+**2. Open Flatseal → Select “RClone Manager”**
 
-**For mount operations:**
-* Go to **Session Bus** → **Talk**
-* Add: `org.freedesktop.Flatpak`
+* **For mount operations:**
+  Go to **Session Bus → Talk**
+  Add:
 
-**For startup on login:**
-* Go to **Filesystem**
-* Add: `~/.config/autostart:create`
+  ```
+  org.freedesktop.Flatpak
+  ```
 
-**3. Restart RClone Manager**
+* **For startup on login:**
+  Go to **Filesystem**
+  Add:
+
+  ```
+  ~/.config/autostart:create
+  ```
+
+* **For full home access (optional):**
+  Add:
+
+  ```
+  home
+  ```
+
+**3. Restart the app**
 
 ---
 
-#### 💻 Method B: Command Line
+### 💻 Method B: Command Line
 
-**For mount operations:**
+**Mount operations:**
+
 ```bash
 flatpak override --user io.github.zarestia_dev.rclone-manager \
   --talk-name=org.freedesktop.Flatpak
 ```
 
-**For startup on login:**
+**Autostart permissions:**
+
 ```bash
 flatpak override --user io.github.zarestia_dev.rclone-manager \
   --filesystem=~/.config/autostart:create
 ```
 
-**For broader file access (not recommended unless needed):**
+**Mount anywhere in $HOME (broader access):**
+
 ```bash
 flatpak override --user io.github.zarestia_dev.rclone-manager \
   --filesystem=home
 ```
 
-> **📝 Security Note:** `--filesystem=home` grants full access to your user files. Use `~/.config/autostart:create` when possible for minimal permissions.
+> **📝 Security Note:**
+> `--filesystem=home` grants full read/write access to your user’s home directory.
+> Only use it if you need to mount folders outside Documents/Downloads or other specifically granted paths.
 
 ---
 
-### 🔍 Verify Your Permissions
-
-Check which permissions are currently granted:
+### 🔍 Verify Your Overrides
 
 ```bash
 flatpak override --user --show io.github.zarestia_dev.rclone-manager
 ```
 
 Look for:
-* `org.freedesktop.Flatpak` under `[Session Bus Policy]`
-* `~/.config/autostart:create` or `home` under `[Context]`
+
+* `org.freedesktop.Flatpak` in **Session Bus Policy**
+* `~/.config/autostart:create` or `home` under **Filesystem Access**
 
 ---
 
 ## 📚 Need More Help?
 
 If issues persist:
-* Check [[GitHub Issues](https://github.com/zarestia-dev/rclone-manager/issues)](https://github.com/zarestia-dev/rclone-manager/issues)
-* Report bugs with: distribution, desktop environment, GPU info
-* Join community discussions
+
+* Check the **GitHub Issues**:
+  [https://github.com/zarestia-dev/rclone-manager/issues](https://github.com/zarestia-dev/rclone-manager/issues)
+* When reporting bugs, include:
+
+  * Linux distribution
+  * Desktop environment (GNOME, KDE, Hyprland…)
+  * GPU + drivers
+  * Installation method (native / AppImage / Flatpak)
