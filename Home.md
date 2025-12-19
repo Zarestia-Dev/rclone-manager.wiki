@@ -1,48 +1,49 @@
-# Welcome to the RClone Manager Wiki
+# 🏠 RClone Manager Wiki
 
-**RClone Manager** is a cross-platform GUI for managing Rclone remotes, jobs, mounts, and transfers. This wiki serves as the official documentation hub for the project.
-
----
-
-## 🧭 Navigation
-
-### 🚀 Getting Started
-Everything you need to get up and running.
-
-* **[📥 Installation](Installation)** – Step-by-step guides for Windows, macOS, and Linux.
-* **[⚙️ Configuration](Configuration)** – Initial setup, connecting remotes, and first-run wizard.
-* **[☁️ Supported Providers](Supported-Providers)** – Guide to configuring Google Drive, S3, OneDrive, and others.
-
-### 💻 Desktop Application
-Core features of the desktop client.
-
-* **[📂 Remote Management](Remote-Management)** – Adding, editing, and securing remote connections.
-* **[💾 Mounting Drives](Mounting)** – How to mount cloud storage as local disks (WinFsp/FUSE).
-* **[🔄 Sync & Transfer](Sync-and-Transfer)** – Using the Job Watcher, Bi-sync, and Copy/Move operations.
-* **[⏰ Scheduler](Scheduler)** – Automating backups and transfers with CRON tasks.
-
-### 🌐 RClone Manager Headless
-Run RClone Manager on servers (VPS, NAS) without a GUI .
-
-* **[🐳 Docker Setup](Headless-Docker)** – Deploy using Docker Compose.
-* **[🐧 Manual Installation](Headless-Manual)** – Run via Node.js on Linux servers.
-* **[🔒 Remote Access](Headless-Security)** – Configuring IP bindings and authentication.
-
-### 🛠 Troubleshooting & Advanced
-* **[❓ FAQ](FAQ)** – Frequently Asked Questions.
-* **[🐛 Troubleshooting](Troubleshooting)** – Fixes for "App Damaged" (macOS), FUSE errors, and connection issues.
-* **[🔧 Advanced Flags](Advanced-Flags)** – Custom Rclone flags and environment variables.
+**RClone Manager** is a cross-platform GUI for managing Rclone remotes, jobs, mounts, and transfers.
 
 ---
 
-## 🤝 Community & Support
+## 🚀 Getting Started
 
-* **Report Bugs:** [GitHub Issues](https://github.com/Zarestia-Dev/rclone-manager/issues)
-* **Discussions:** [GitHub Discussions](https://github.com/Zarestia-Dev/rclone-manager/discussions)
-* **Project Roadmap:** [Project Board](https://github.com/users/Zarestia-Dev/projects/2)
+* **[Installation](Installation)** – Windows, macOS, and Linux desktop guides.
+* **[Installation - Headless](Installation-Headless)** – Docker, NAS, and Server setup.
+* **[Configuration](Configuration)** – Initial setup and connecting remotes.
+* **[Supported Providers](Supported-Providers)** – Guides for Google Drive, S3, OneDrive, etc.
 
 ---
 
-<p align="center">
-  <small>Documentation for RClone Manager v0.1.8+ | <a href="https://github.com/Zarestia-Dev/rclone-manager">Back to Repository</a></small>
-</p>
+## ✨ Core Features
+
+* **[Remote Management](Remote-Management)** – Add, edit, encryption, and OAuth setup.
+* **[Sync & Transfer](Sync-and-Transfer)** – Sync, Copy, Move, and Bi-directional sync.
+* **[Mounting Drives](Mounting)** – Mount cloud storage as local disks (WinFsp/FUSE).
+* **[Scheduler](Scheduler)** – Automate tasks with CRON scheduling.
+
+---
+
+## 📦 Deployment Modes
+
+### 🖥️ Desktop App
+The native client for **Windows**, **macOS**, and **Linux**. Includes system tray support and global shortcuts.
+
+### 🌐 Headless Server
+Run RClone Manager on **Docker**, **VPS**, or **NAS** (Unraid/Synology) and access the UI via your web browser.
+* *See [Installation - Headless](Installation-Headless) for setup.*
+
+---
+
+## 🤝 Help & Support
+
+* **[FAQ](FAQ)** – Frequently Asked Questions.
+* **[Troubleshooting](Troubleshooting)** – Fixes for "App Damaged", FUSE errors, and permissions.
+* **[Advanced Flags](Advanced-Flags)** – Custom Rclone flags and environment variables.
+
+### Community
+* 🐛 [Report Bugs](https://github.com/Zarestia-Dev/rclone-manager/issues)
+* 💬 [Discussions](https://github.com/Zarestia-Dev/rclone-manager/discussions)
+* 📦 [Source Code](https://github.com/Zarestia-Dev/rclone-manager)
+
+---
+
+<small>Documentation for v0.1.8 and later.</small>
