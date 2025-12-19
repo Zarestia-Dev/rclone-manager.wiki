@@ -1,93 +1,84 @@
-Welcome to the macOS installation guide for **RClone Manager** 🎉
+# Installation: macOS
 
-RClone Manager is an **open-source GUI for RClone**, developed and maintained by the community.
-Since it’s not distributed through the Mac App Store or notarized by Apple, you may see security warnings during installation.
-This is **normal** for hobby/community projects—we’d rather spend time improving the app than paying Apple $99/year for a certificate!
+Welcome to the macOS installation guide for **RClone Manager**
+
+RClone Manager supports both **Intel** and **Apple Silicon (M-Series)** Macs natively.
+
+> **Note:** RClone Manager is an open-source community project. Since it is not notarized by Apple, you will likely see security warnings. This is normal for open-source software not distributed via the App Store.
 
 ---
 
-## 🚀 Method 1 – Direct Download (Recommended for most users)
+## 🚀 Method 1: Direct Download (Recommended)
 
-### 1. Download the Latest Release
+### 1. Download
+Visit the **[Latest Releases Page](https://github.com/Zarestia-Dev/rclone-manager/releases)**.
+* **Recommended:** Download the `.dmg` file.
+* **Alternative:** You can also download the `.app.tar.gz` archive.
 
-* Go to the [[RClone Manager Releases page](https://github.com/RClone-Manager/rclone-manager/releases)].
-* Download the `.dmg` or `.zip` file for macOS.
+### 2. Install
+**If you downloaded the `.dmg`:**
+1.  Open the downloaded file.
+2.  Drag the **RClone Manager** icon into the **Applications** folder.
 
-### 2. Move the App to Applications
+**If you downloaded the `.app.tar.gz`:**
+1.  Double-click the file to extract it.
+2.  Drag the extracted **RClone Manager.app** into your **Applications** folder.
 
-* Open the downloaded file.
-* Drag **RClone Manager.app** into your **Applications** folder.
+### 3. Open & Bypass Security
+When you open the app for the first time, you might see a message saying **"App is damaged and can't be opened"** or **"Unidentified Developer"**.
 
-### 3. Open the App (and Bypass Security Warnings)
+**Option A: Right-click (Easiest)**
+1.  Go to your **Applications** folder.
+2.  **Right-click** (or Control+Click) on RClone Manager.
+3.  Select **Open**.
+4.  Click **Open** in the confirmation dialog.
 
-When you open the app for the first time, you may see:
+**Option B: Terminal (The "Damaged" Fix)**
+If Option A doesn't work and macOS claims the app is "damaged" (a common Gatekeeper issue), run this command in Terminal to clear the quarantine flag:
 
->"**RClone Manager.app** can't be opened because it is from an unidentified developer."
->or
->"**RClone Manager.app** is damaged and can’t be opened."
+```zsh
+xattr -cr /Applications/RClone\ Manager.app
 
-**Why does this happen?**
-Because the app isn’t “notarized” by Apple. It does **not** mean the app is unsafe.
-
-#### ✅ How to run it anyway
-
-**Option A: Right-click → Open**
-
-1. Go to **Applications**.
-2. Right-click **RClone Manager.app** → **Open**.
-3. Click **Open** in the dialog.
-
-**Option B: Remove quarantine flag (power users)**
-
-```sh
-xattr -rd com.apple.quarantine "/Applications/RClone Manager.app"
 ```
 
 ---
 
-## 🍺 Method 2 – Install via [Homebrew](https://brew.sh/) (Not added yet)
+## 🍺 Method 2: Homebrew (Coming Soon)
 
-If you use [Homebrew](https://brew.sh/), you can install RClone Manager with our official tap:
+*We are working on adding RClone Manager to Homebrew. Once approved, you will be able to install it via:*
 
 ```sh
-brew tap RClone-Manager/homebrew-rclone-manager
 brew install --cask rclone-manager
+
 ```
 
-Updating later is easy:
-
-```sh
-brew update
-brew upgrade --cask rclone-manager
-```
-
-⚠️ You will still see the same macOS security warnings (see above).
-Follow the same **Right-click → Open** or `xattr` steps to allow the app.
+*For now, please use the Direct Download method.*
 
 ---
 
-## 🔒 (Optional) Verify Your Download
+## 🔌 Enable Mounting (macFUSE)
 
-We publish **SHA256 checksums** for all releases.
-To verify:
+To use the **Mount** feature (mounting cloud storage as a local drive/volume), macOS requires **macFUSE**.
 
-```sh
-shasum -a 256  RClone.Manager_<version>_x64.dmg 
-```
+1. **Check:** The app will detect if FUSE is missing during the onboarding or via the repair sheet.
+2. **Install:** Due to Apple's strict security regarding system extensions, you may need to install this manually.
+* Download from: [osxfuse.github.io](https://osxfuse.github.io/)
+* **Important:** After installing, go to **System Settings > Privacy & Security** and allow the system extension if prompted. You may need to restart your Mac.
 
-Compare the output with the checksum on the [[releases page](https://github.com/RClone-Manager/rclone-manager/releases)].
+
 
 ---
 
-## 💡 Community & Trust
+## 💡 Verification & Source
 
-* RClone Manager is **open-source**—you can [[review the code](https://github.com/RClone-Manager/rclone-manager)].
-* If you downloaded from our [[official releases](https://github.com/RClone-Manager/rclone-manager/releases)], you’re safe.
-* **Don’t trust prebuilt apps?** You can [build RClone Manager yourself](https://github.com/RClone-Manager/rclone-manager#building-from-source) and run it locally..
+* **Verify:** SHA256 checksums are available on the release page if you wish to verify your download.
+* **Source:** You can inspect the code or build it yourself from the [GitHub Repository](https://github.com/Zarestia-Dev/rclone-manager).
 
 ---
 
 ## 🛠 Troubleshooting
 
-* See [Troubleshooting: macOS](Troubleshooting-macOS) for more help.
-* Or [[open an issue](https://github.com/RClone-Manager/rclone-manager/issues)] if you get stuck.
+* **"App is damaged":** Use the `xattr -cr` command mentioned in Method 1.
+* **Mounts fail:** Ensure macFUSE is installed and permitted in System Settings.
+
+For more help, see the **[Troubleshooting](https://github.com/Zarestia-Dev/rclone-manager/wiki/Troubleshooting-macOS)** guide.
