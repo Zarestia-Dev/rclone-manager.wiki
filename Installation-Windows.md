@@ -54,18 +54,17 @@ Since this is an open-source application not signed with an expensive corporate 
 
 ---
 
-## 🔌 Post-Installation: Enable Mounting
+## 🔌 Enable Mounting (WinFsp)
 
-To use the **Mount** feature (viewing cloud files as a local `Z:` drive), you need a filesystem driver.
+To use the **Mount** feature (viewing cloud files as a local `Z:` drive), the app requires the **WinFsp** filesystem driver.
 
-### WinFsp (Required for Mounting)
+RClone Manager handles this automatically:
 
-RClone Manager uses **WinFsp** to integrate with Windows Explorer.
+* **First Run Onboarding:** When you launch the app for the first time, it will scan your system. If WinFsp is missing, the setup wizard will offer to install it for you.
+* **Auto-Repair:** If WinFsp is missing or gets uninstalled later, the app will detect this on startup and open a **Repair Sheet** to help you reinstall it quickly.
 
-* **Automatic:** When you first try to mount a drive, the app will check for WinFsp and ask to install it if missing.
-* **Manual:** You can also download it directly from [winfsp.dev](https://winfsp.dev/).
+*(Optional) You can also download it manually from [winfsp.dev](https://winfsp.dev/)*.
 
----
 
 ## 🛠 Troubleshooting
 
