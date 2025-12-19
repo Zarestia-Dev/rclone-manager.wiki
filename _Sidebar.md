@@ -18,6 +18,6 @@
   * [Windows](Troubleshooting-Windows)
   * [Linux](Troubleshooting-Linux)
 * [📋 Changelog](https://github.com/Zarestia-Dev/rclone-manager/blob/master/CHANGELOG.md)
-* [🤝 Contributing](Contributing)
+* [🤝 Contributing](https://github.com/Zarestia-Dev/rclone-manager/blob/master/CONTRIBUTING.md)
 * [📜 License](License)
 * [🔗 External Links](External-Links)
