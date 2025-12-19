@@ -1,58 +1,75 @@
 # Installation: Windows
 
-Welcome to the Windows installation guide for **RClone Manager**!
+RClone Manager supports **Windows 10** and **Windows 11** on both **x64** (Intel/AMD) and **ARM64** architectures.
 
-RClone Manager is an open-source tool providing a GUI for [rclone](https://rclone.org/) on Windows, macOS, and Linux.
-
----
-
-## 📥 Step-by-Step Installation
-
-### 1. Download the Latest Release
-
-- Visit the [RClone Manager Releases page](https://github.com/RClone-Manager/rclone-manager/releases).
-- Download the `.exe` installer or `.msi` Microsoft Installer for Windows.
-
-### 2. Install the App
-
-- If you downloaded the installer, double-click it and follow the prompts.
-
-### 3. First Launch
-
-- Double-click **RClone Manager.exe** to open the app.
-- If you see a Windows SmartScreen warning, click **More info** and then **Run anyway**.  
-  _This is common for new and unsigned open-source applications._
+Choose your preferred installation method below.
 
 ---
 
-## 1️⃣ Terminal Window Flash on Windows
+## ⚡ Method 1: Package Managers (Recommended)
+The easiest way to install and keep the app updated is via a package manager.
 
-**You may notice a brief terminal window flash:**
-- When starting RClone Manager, or
-- When running certain Rclone operations (e.g., mounting remotes, OAuth authentication).
+### Winget (Official Windows Package Manager)
+```powershell
+winget install RClone-Manager.rclone-manager
 
-### Why Does This Happen?
+```
 
-This is not a bug in RClone Manager!  
-It’s a side effect of how the official rclone binary is compiled:
+### Chocolatey
 
-> ⚙️ The rclone binary is compiled as a console application (using Go).  
-> On Windows, console applications always open a terminal window—even when launched from a GUI app.
+```powershell
+choco install rclone-manager
 
-### ✅ What This Means
+```
 
-- This behavior is **harmless** and does **not** affect functionality.
-- It’s a technical side effect, not something we directly control.
+### Scoop
+
+```powershell
+scoop bucket add extras
+scoop install rclone-manager
+
+```
+
+---
+
+## 📥 Method 2: Manual Download
+
+If you prefer a standard installer or portable version:
+
+1. **Download:** Visit the **[Latest Releases Page](https://github.com/Zarestia-Dev/rclone-manager/releases)**.
+2. **Choose your file:**
+* `_setup.msi`: Microsoft installer (Recommended).
+* `_setup.exe`: Standard installer.
+* `_portable.zip`: No installation required, just unzip and run.
+
+
+3. **Run the Installer:** Double-click the downloaded file.
+
+### 🛡️ Microsoft SmartScreen Warning
+
+Since this is an open-source application not signed with an expensive corporate certificate, you might see a "Windows protected your PC" popup.
+
+1. Click **More info**.
+2. Click **Run anyway**.
+
+---
+
+## 🔌 Post-Installation: Enable Mounting
+
+To use the **Mount** feature (viewing cloud files as a local `Z:` drive), you need a filesystem driver.
+
+### WinFsp (Required for Mounting)
+
+RClone Manager uses **WinFsp** to integrate with Windows Explorer.
+
+* **Automatic:** When you first try to mount a drive, the app will check for WinFsp and ask to install it if missing.
+* **Manual:** You can also download it directly from [winfsp.dev](https://winfsp.dev/).
+
+---
 
 ## 🛠 Troubleshooting
 
-- See [Troubleshooting: Windows](Troubleshooting-Windows) for additional help.
+* **App won't start?** Ensure you have [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) installed (pre-installed on Win 10/11).
+* **Mounts not showing up?** Check if the drive letter is already taken by a USB stick or network drive.
 
-## 💡 Community & Support
-
-- Download only from our [official releases page](https://github.com/RClone-Manager/rclone-manager/releases) to stay safe.
-- If you have feedback or want to help, visit our [GitHub project](https://github.com/RClone-Manager/rclone-manager).
-
----
-
-Thank you for supporting open-source projects like RClone Manager!
+For more issues, see the **[Troubleshooting](https://github.com/Zarestia-Dev/rclone-manager/wiki/Troubleshooting-Windows)** guide.
