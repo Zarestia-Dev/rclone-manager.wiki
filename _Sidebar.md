@@ -5,7 +5,6 @@
     * [Windows](Installation-Windows)
     * [Linux](Installation-Linux)
     * [Headless](Installation-Headless)
-    * [Docker (Headless Version)](Installation-Docker)
   * [Configuration](Configuration)
   * [Building from Source](Building)
   * [Packaging](Packaging)
