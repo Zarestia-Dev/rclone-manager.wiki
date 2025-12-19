@@ -16,7 +16,7 @@ Before you begin, ensure you have the following installed:
     * **Linux**: WebKit2GTK and base build tools (`build-essential`, `libwebkit2gtk-4.0-dev`, `libssl-dev`, etc.).
     * **macOS**: Xcode Command Line Tools (`xcode-select --install`).
 
-> For a complete list of Tauri prerequisites, see the [Tauri Guides](https://tauri.app/v1/guides/getting-started/prerequisites).
+> For a complete list of Tauri prerequisites, see the [Tauri Guides](https://tauri.app/start/prerequisites/).
 
 ---
 
