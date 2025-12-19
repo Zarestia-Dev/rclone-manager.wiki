@@ -4,6 +4,7 @@
     * [macOS](Installation-macOS)
     * [Windows](Installation-Windows)
     * [Linux](Installation-Linux)
+    * [Headless](Installation-Headless)
   * [Configuration](Configuration)
   * [Building from Source](Building)
   * [Packaging](Packaging)
