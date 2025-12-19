@@ -1,349 +1,131 @@
-# 🔨 Building Rclone Manager
+# 🔨 Building from Source
 
-> **Quick Start:** Want to build the app? Jump to [Build Commands](#-build-commands)
-
-This guide will help you build Rclone Manager from source for development or creating custom packages.
-
----
+This guide explains how to set up your development environment and compile **RClone Manager** from source code.
 
 ## 📋 Prerequisites
 
-Before you begin, make sure you have these installed:
+Before you begin, ensure you have the following installed:
 
-### Required Tools
+1.  **Node.js (v18+)**: [Download Node.js](https://nodejs.org/)
+2.  **Rust (Latest Stable)**:
+    ```bash
+    curl --proto '=https' --tlsv1.2 -sSf [https://sh.rustup.rs](https://sh.rustup.rs) | sh
+    ```
+3.  **OS Dependencies**:
+    * **Windows**: Microsoft Visual Studio C++ Build Tools.
+    * **Linux**: WebKit2GTK and base build tools (`build-essential`, `libwebkit2gtk-4.0-dev`, `libssl-dev`, etc.).
+    * **macOS**: Xcode Command Line Tools (`xcode-select --install`).
 
-- **[Node.js](https://nodejs.org/)** v18 or later
-- **[Rust](https://www.rust-lang.org/tools/install)** (latest stable)
-- **[Cargo](https://doc.rust-lang.org/cargo/)** (included with Rust)
-- **npm** or **pnpm** (package manager)
-
-### Platform-Specific Dependencies
-
-Different platforms require different build tools:
-
-#### 🐧 Linux
-
-```bash
-# Debian/Ubuntu
-sudo apt install libwebkit2gtk-4.1-dev \
-  build-essential \
-  curl \
-  wget \
-  file \
-  libssl-dev \
-  libgtk-3-dev \
-  libayatana-appindicator3-dev \
-  librsvg2-dev
-
-# Fedora
-sudo dnf install webkit2gtk4.1-devel \
-  openssl-devel \
-  curl \
-  wget \
-  file \
-  libappindicator-gtk3-devel \
-  librsvg2-devel
-
-# Arch Linux
-sudo pacman -S webkit2gtk-4.1 \
-  base-devel \
-  curl \
-  wget \
-  file \
-  openssl \
-  appmenu-gtk-module \
-  gtk3 \
-  libappindicator-gtk3 \
-  librsvg
-```
-
-#### 🪟 Windows
-
-- **[Microsoft Visual Studio](https://visualstudio.microsoft.com/)** (C++ build tools)
-- **[WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)** (usually pre-installed)
-
-#### 🍎 macOS
-
-- **Xcode Command Line Tools**: `xcode-select --install`
-
-📖 **Detailed instructions:** [Tauri Prerequisites Guide](https://tauri.app/v2/guides/prerequisites/)
+> For a complete list of Tauri prerequisites, see the [Tauri Guides](https://tauri.app/v1/guides/getting-started/prerequisites).
 
 ---
 
-## 🎯 Feature Flags
+## ⚡ Quick Start (Standard Desktop)
 
-Rclone Manager uses feature flags to customize builds for different distribution methods:
+If you just want to build the standard desktop application:
 
-| Feature   | Description                        | When to Use                                                     |
-| --------- | ---------------------------------- | --------------------------------------------------------------- |
-| `updater` | Built-in auto-update functionality | ✅ Default standalone builds (Windows, macOS, Linux Appimages) |
-| `deb`     | Debian/Ubuntu optimizations        | 📦 Building .deb packages                                       |
-| `rpm`     | Fedora/RHEL optimizations          | 📦 Building .rpm packages                                       |
-| `aur`     | Arch Linux optimizations           | 📦 Building for AUR                                             |
-| `flatpak` | Flatpak sandbox compatibility      | 📦 Building Flatpak packages                                    |
-
-### 💡 Why Feature Flags?
-
-Distribution packages (deb, rpm, AUR, Flatpak) should **disable the updater** because:
-
-- They use their own update mechanisms (apt, dnf, pacman, flatpak)
-- Users expect updates through their package manager
-- Prevents conflicts between manual and system updates
-
----
-
-## 🚀 Build Commands
-
-### Development Build
-
-Start a development server with hot-reload:
-
+### 1. Clone the Repository
 ```bash
-# Clone the repository
-git clone https://github.com/RClone-Manager/rclone-manager.git
+git clone [https://github.com/Zarestia-Dev/rclone-manager.git](https://github.com/Zarestia-Dev/rclone-manager.git)
 cd rclone-manager
 
-# Install dependencies
+```
+
+### 2. Install Dependencies
+
+```bash
 npm install
 
-# Start development server
-npm run tauri dev
 ```
 
-> ⚠️ **Important:** Always use `npm run tauri dev`, not `ng serve`. The app requires Tauri's Rust backend.
+### 3. Run in Development Mode
 
-### Production Builds
-
-#### Standard Build (Standalone)
-
-For direct downloads with auto-update enabled:
+This starts the Angular frontend and the Tauri backend with hot-reload enabled.
 
 ```bash
-npm run tauri build
-```
-
-**Output:** `src-tauri/target/release/bundle/`
-
----
-
-#### 📦 Linux Packages
-
-##### Debian/Ubuntu (.deb)
-
-```bash
-npm run tauri build -- --bundles deb -- --no-default-features --features deb
-```
-
-**Output:** `src-tauri/target/release/bundle/deb/`
-
-##### Fedora/RHEL (.rpm)
-
-```bash
-npm run tauri build -- --bundles rpm -- --no-default-features --features rpm
-```
-
-**Output:** `src-tauri/target/release/bundle/rpm/`
-
-##### Arch Linux (AUR)
-
-```bash
-npm run tauri build -- --bundles deb -- --no-default-features --features aur
-```
-
-> 💡 The `PKGBUILD-git` file is pre-configured with this command.
-
-##### Flatpak
-
-```bash
-npm run tauri build -- --bundles deb -- --no-default-features --features flatpak
-```
-
-##### AppImage
-
-```bash
-# With updater
-npm run tauri build -- --bundles appimage
-
-# Without updater (distribution)
-npm run tauri build -- --bundles appimage -- --no-default-features
-```
-
----
-
-#### 🪟 Windows Packages
-
-```bash
-# MSI Installer
-npm run tauri build -- --bundles msi
-
-# NSIS Installer
-npm run tauri build -- --bundles nsis
-```
-
----
-
-#### 🍎 macOS Packages
-
-```bash
-# DMG
-npm run tauri build -- --bundles dmg
-
-# App Bundle
-npm run tauri build -- --bundles app
-```
-
----
-
-## 🧪 Testing Builds
-
-### Install Locally
-
-#### Debian/Ubuntu
-
-```bash
-sudo dpkg -i src-tauri/target/release/bundle/deb/rclone-manager_*.deb
-```
-
-#### Fedora/RHEL
-
-```bash
-sudo rpm -i src-tauri/target/release/bundle/rpm/rclone-manager-*.rpm
-```
-
-#### Arch Linux
-
-```bash
-cd /path/to/cloned/repo
-makepkg -si
-```
-
-#### Windows
-
-Double-click the `.msi` or `.exe` installer
-
-#### macOS
-
-Open the `.dmg` and drag to Applications
-
----
-
-## 🛠️ Advanced Usage
-
-### Clean Build
-
-If you encounter issues, try a clean build:
-
-```bash
-# Clean Rust artifacts
-cargo clean
-
-# Clean node_modules (optional)
-rm -rf node_modules
-npm install
-
-# Rebuild
-npm run tauri build
-```
-
-### Build Specific Target
-
-```bash
-# Build for specific architecture
-npm run tauri build -- --target x86_64-unknown-linux-gnu
-```
-
-### Debug vs Release
-
-```bash
-# Development (debug) build
 npm run tauri dev
 
-# Production (release) build
+```
+
+### 4. Production Build
+
+To compile a minimized, optimized binary for your current machine:
+
+```bash
 npm run tauri build
+
 ```
+
+*Output: `src-tauri/target/release/*`
 
 ---
 
-## 📝 Using Feature Flags in Code
+## 🔧 Advanced Build Configurations
 
-You can use conditional compilation in your Rust code:
+RClone Manager supports different "Flavors" (Headless, Portable, Flatpak) using **Cargo Features** and specific configuration files.
 
-```rust
-// Configuration paths based on distribution
-#[cfg(feature = "flatpak")]
-const CONFIG_DIR: &str = "/app/config";
+> **Note on Syntax:** The extra `--` in the commands below is required to pass arguments through NPM to the underlying Tauri CLI.
 
-#[cfg(feature = "deb")]
-const CONFIG_DIR: &str = "/etc/rclone-manager";
+### 🌐 Headless Mode
 
-// Updater feature
-#[cfg(all(desktop, feature = "updater"))]
-pub async fn check_updates() {
-    // Update checking logic
-}
+Builds the server-only version (no GUI window) that runs in a terminal and serves the UI via HTTP.
 
-#[cfg(not(feature = "updater"))]
-pub async fn check_updates() {
-    // No-op for distribution packages
-    println!("Updates managed by package manager");
-}
-```
-
----
-
-## ❓ Troubleshooting
-
-### Build Fails with "command not found"
-
-**Solution:** Ensure all prerequisites are installed. Run:
+* **Config:** Uses a separate `tauri.conf.headless.json` to strip GUI permissions.
+* **Features:** Enables `web-server` and `updater`.
 
 ```bash
-# Check installations
-node --version
-npm --version
-cargo --version
-rustc --version
+# Development
+npm run tauri dev -- --config src-tauri/tauri.conf.headless.json --features web-server,updater
+
+# Production Build
+npm run tauri build -- --config src-tauri/tauri.conf.headless.json --features web-server,updater
+
 ```
 
-### WebKit/GTK Errors (Linux)
+### 📦 Portable Mode (Windows and Linux)
 
-**Solution:** Install development libraries:
+Builds a self-contained executable. Ideal for USB drives or running without admin privileges.
+
+* **Features:** Enables `portable` (configures app to store data locally alongside the executable).
 
 ```bash
-# Debian/Ubuntu
-sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev
+# Development (No bundling)
+npm run tauri dev -- --features portable
+
+# Production Build
+npm run tauri build -- --features portable --no-bundle # We don't need a bundle installer.
+
 ```
 
-### Permission Denied Errors
+### 🧊 Flatpak Version (Linux)
 
-**Solution:** Check that you have write access to the project directory and `src-tauri/target/`
+Builds with specific adjustments for the Flatpak sandboxed environment (e.g., special startup script handler, disable updater).
 
-### Feature Flag Not Recognized
+* **Features:** Enables `flatpak`.
 
-**Solution:**
+```bash
+# Development
+npm run tauri dev -- --features flatpak
 
-1. Verify it's defined in `src-tauri/Cargo.toml` under `[features]`
-2. Try a clean build: `cargo clean && npm run tauri build`
+# Production Build
+npm run tauri build -- --features flatpak
 
----
+```
 
-## 🔗 Additional Resources
+## 🐧 Linux Specific Assets
 
-- 📚 [Tauri Documentation](https://tauri.app/v2/)
-- 🦀 [Rust Book](https://doc.rust-lang.org/book/)
-- 🅰️ [Angular Documentation](https://angular.dev/)
-- 💬 [Get Help in Discussions](https://github.com/RClone-Manager/rclone-manager/discussions)
+The `src-tauri/linux` directory contains special handle files used during the Linux build and packaging process:
 
----
+* **`rclone-manager.desktop`**: The system desktop entry file.
+* **`flatpak.metainfo.xml`**: Flathub app page configuration file
+* **`headless`**: Helper postinstall and preremove scripts and custom desktop files for the headless version.
 
-## 📦 Next Steps
-
-- 🎨 **For Contributors:** Check out [CONTRIBUTING.md](../CONTRIBUTING.md) (coming soon)
-- 📤 **For Packagers:** See [PACKAGING.md](PACKAGING.md) for distribution-specific guides
-- 🐛 **Found a Bug?** [Report it here](https://github.com/RClone-Manager/rclone-manager/issues)
+*These are automatically utilized by the build scripts when the relevant features are enabled.*
 
 ---
 
-<p align="center">
-  <sub>Built with ❤️ using Tauri + Angular + Rust</sub>
-</p>
+## 🐞 Troubleshooting Build Errors
+
+* **Rust Errors:** Run `cargo update` inside the `src-tauri` folder to ensure dependencies are fresh.
+* **WebView2 (Windows):** Ensure you have the WebView2 runtime installed.
+* **Pkg-config (Linux):** If the build fails on Linux, you are likely missing a system library. Check the error log for missing headers (usually `librsvg`, `libappindicator3`, or `webkit2gtk`).
