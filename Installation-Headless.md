@@ -8,51 +8,58 @@
 ## 🧐 What is Headless Mode?
 RClone Manager Headless is a web server version that runs on Linux servers without a graphical desktop environment. It serves the full interface to your web browser.
 
-> **⚠️ Important:** Do not run the `rclone-manager-headless-bin` executable directly. It is the raw binary. Always run the wrapper script `rclone-manager-headless` (or the Docker container), which handles the virtual display (Xvfb) requirements automatically.
+> **⚠️ Important Technical Note:** RClone Manager Headless is built using **Tauri**. To make it work on servers without a display, it uses a **virtual display (Xvfb)** in the background.
+> * **Requirement:** It requires GTK/WebKit libraries and Xvfb.
+> * **Docker:** The official image handles all of this automatically.
+> * **Manual:** You may need to install these dependencies manually.
 
 ---
 
 ## 🐳 Method 1: Docker (Recommended)
 Pre-built multi-architecture images (`amd64`, `arm64`) are available.
 
+### Quick Start (No Auth)
+```bash
+docker run -d \
+  --name rclone-manager \
+  -p 8080:8080 \
+  -p 53682:53682 \
+  -v rclone-config:/home/rclone-manager/.config/rclone \
+  -v rclone-manager-config:/home/rclone-manager/.local/share/com.rclone.manager.headless \
+  ghcr.io/zarestia-dev/rclone-manager:latest
+
+```
+
+* **Port 8080:** Web Interface.
+* **Port 53682:** Rclone OAuth Redirect (Required for connecting Google Drive, OneDrive, etc.).
+
 ### Docker Compose
-Create a `docker-compose.yml` file:
+
+We support **Profiles** for different configurations (Auth, TLS). Create a `docker-compose.yml`:
 
 ```yaml
 services:
   rclone-manager:
     image: ghcr.io/zarestia-dev/rclone-manager:latest
-    container_name: rclone-manager
+    container_name: rclone-manager-headless
     restart: unless-stopped
     ports:
       - "8080:8080"
+      - "53682:53682"
     volumes:
-      - ./data:/home/rclone-manager/.local/share/com.rclone.manager.headless
-      - ./rclone-config:/home/rclone-manager/.config/rclone
-      - /mnt/user/data:/data
-    environment:
-      - RCLONE_MANAGER_USER=admin
-      - RCLONE_MANAGER_PASS=password
+      - rclone-config:/home/rclone-manager/.config/rclone
+      - rclone-manager-config:/home/rclone-manager/.local/share/com.rclone.manager.headless
+    profiles:
+      - "" # Default profile
+
+  # See Configuration page for Auth/TLS profiles
 
 ```
 
-Start the container:
+Start it:
 
 ```bash
 docker-compose up -d
-
-```
-
-### Docker CLI
-
-```bash
-docker run -d \
-  --name=rclone-manager \
-  --restart=unless-stopped \
-  -p 8080:8080 \
-  -v rclone-config:/home/rclone-manager/.config/rclone \
-  -v rclone-manager-data:/home/rclone-manager/.local/share/com.rclone.manager.headless \
-  ghcr.io/zarestia-dev/rclone-manager:latest
 
 ```
 
@@ -62,12 +69,16 @@ docker run -d \
 
 Download and install directly on your Linux system.
 
+### Downloads
+
+Visit the **[Releases Page](https://github.com/Zarestia-Dev/rclone-manager/releases/tag/headless-v0.1.9)** to get the latest `headless` tag (Version may be change. Desktop version and Headless version are same. You can check it for latest release).
+
 ### Debian / Ubuntu
 
 ```bash
 wget [https://github.com/Zarestia-Dev/rclone-manager/releases/download/headless-v0.1.8/rclone-manager-headless_0.1.8_amd64.deb](https://github.com/Zarestia-Dev/rclone-manager/releases/download/headless-v0.1.8/rclone-manager-headless_0.1.8_amd64.deb)
 sudo dpkg -i rclone-manager-headless_0.1.8_amd64.deb
-sudo apt-get install -f # Fix dependencies
+sudo apt-get install -f # Install dependencies (xvfb, gtk3, etc.)
 
 ```
 
@@ -86,13 +97,6 @@ yay -S rclone-manager-headless
 
 ```
 
-> **Missing Dependencies?**
-> If the app crashes, ensure you have Xvfb installed:
-> * **Ubuntu:** `sudo apt install xvfb dbus-x11 libgtk-3-0 libwebkit2gtk-4.1-0`
-> * **Fedora:** `sudo dnf install xorg-x11-server-Xvfb dbus-x11 gtk3 webkit2gtk4.1`
-> 
-> 
-
 ---
 
 ## ⚙️ Method 3: Systemd Service
@@ -106,7 +110,7 @@ wget [https://raw.githubusercontent.com/Zarestia-Dev/rclone-manager/master/headl
 ```
 
 
-2. **Create User:**
+2. **Create Dedicated User:**
 ```bash
 sudo useradd -r -m -s /bin/false -d /home/rclone-manager rclone-manager
 sudo chown -R rclone-manager:rclone-manager /home/rclone-manager
@@ -132,12 +136,12 @@ sudo systemctl enable --now rclone-manager-headless
 
 ```bash
 docker pull ghcr.io/zarestia-dev/rclone-manager:latest
-docker-compose up -d # Recreates the container
+docker-compose up -d
 
 ```
 
 **Binary:**
-Simply download and install the new `.deb` or `.rpm` over the old one.
+Download the new `.deb`/`.rpm` and install it over the old one.
 
 **Systemd:**
-Restart the service after updating binaries: `sudo systemctl restart rclone-manager-headless`.
+Restart the service after updating: `sudo systemctl restart rclone-manager-headless`.
