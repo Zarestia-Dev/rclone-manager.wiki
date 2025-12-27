@@ -6,7 +6,6 @@
     * [Linux](Installation-Linux)
     * [Headless / Docker](Installation-Headless)
   * [Configuration](Configuration)
-    * [Desktop](Configuration-Desktop)
     * [Headless](Configuration-Headless)
   * [Building from Source](Building)
   * [Packaging](Packaging)
