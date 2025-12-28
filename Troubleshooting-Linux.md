@@ -2,7 +2,7 @@
 
 This page provides solutions to common issues you may encounter when running **RClone Manager** on Linux systems.
 
-**Quick Links:**
+**Quick links to real issues:**
 
 * [Issue 1: AppImage/Flatpak starts only in the top bar (WebKitGTK Bug)](https://github.com/Zarestia-Dev/rclone-manager/issues/13)
 * [Issue 2: Permission Errors (Flatpak Sandbox)](https://github.com/Zarestia-Dev/rclone-manager/issues/52)
@@ -100,6 +100,8 @@ Flatpak uses strict sandboxing. **RClone Manager normally works without addition
 | `org.freedesktop.Flatpak`    | Allows talking to the Flatpak host service        | Mount operations             |
 | `~/.config/autostart:create` | Allows creating autostart entries                 | “Start on login” feature     |
 | `home`                       | Grants access to the user’s entire home directory | Mounting anywhere in `$HOME` |
+
+> **Note:** After granting specific path permissions, you need to reconfigure your paths in RClone Manager. The application initially accessed locations through Flatpak's sandboxed portal paths (temporary virtual paths). Once you grant direct filesystem permissions, these portal paths are replaced with actual system paths and the temporary paths become invalid.
 
 ---
 
