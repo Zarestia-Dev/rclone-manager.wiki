@@ -26,7 +26,7 @@ If you just want to build the standard desktop application:
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/Zarestia-Dev/rclone-manager.git](https://github.com/Zarestia-Dev/rclone-manager.git)
+git clone https://github.com/Zarestia-Dev/rclone-manager.git
 cd rclone-manager
 
 ```
@@ -56,7 +56,7 @@ npm run tauri build
 
 ```
 
-*Output: `src-tauri/target/release/*`
+*Outputs: `src-tauri/target/release/*`
 
 ---
 
@@ -68,7 +68,7 @@ RClone Manager supports different "Flavors" (Headless, Portable, Flatpak) using 
 
 ### 🌐 Headless Mode
 
-Builds the server-only version (no GUI window) that runs in a terminal and serves the UI via HTTP.
+Builds the server-only version (no GUI window) that runs in a terminal and serves the UI via HTTP or HTTPS (If the certificates have been configured).
 
 * **Config:** Uses a separate `tauri.conf.headless.json` to strip GUI permissions.
 * **Features:** Enables `web-server` and `updater`.
