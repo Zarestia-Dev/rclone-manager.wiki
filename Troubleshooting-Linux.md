@@ -194,10 +194,8 @@ Look for:
 
 If issues persist:
 
-* Check the **GitHub Issues**:
-  [https://github.com/zarestia-dev/rclone-manager/issues](https://github.com/zarestia-dev/rclone-manager/issues)
+* Check the **[GitHub Issues](https://github.com/zarestia-dev/rclone-manager/issues)**
 * When reporting bugs, include:
-
   * Linux distribution
   * Desktop environment (GNOME, KDE, Hyprland…)
   * GPU + drivers
