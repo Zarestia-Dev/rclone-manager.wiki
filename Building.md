@@ -9,7 +9,7 @@ Before you begin, ensure you have the following installed:
 1.  **Node.js (v18+)**: [Download Node.js](https://nodejs.org/)
 2.  **Rust (Latest Stable)**:
     ```bash
-    curl --proto '=https' --tlsv1.2 -sSf [https://sh.rustup.rs](https://sh.rustup.rs) | sh
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs| sh
     ```
 3.  **OS Dependencies**:
     * **Windows**: Microsoft Visual Studio C++ Build Tools.
