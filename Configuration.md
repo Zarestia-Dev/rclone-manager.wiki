@@ -13,8 +13,6 @@ Choose your version:
 
 ## Related Documentation
 
-- [Installation - Linux](Installation-Linux)
-- [Installation - macOS](Installation-macOS)
 - [Rclone Official Documentation](https://rclone.org/docs/)
 - [Rclone Community Forum](https://forum.rclone.org/)
 
