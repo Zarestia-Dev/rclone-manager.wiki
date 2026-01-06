@@ -1,152 +1,105 @@
 # Configuration: Headless Server
 
-This guide covers how to configure authentication, HTTPS/TLS, ports, and data volumes for **RClone Manager Headless**. Other UI configurations like settings management are same as the desktop version.
+This guide covers how to configure authentication, HTTPS/TLS, ports, and data volumes for **RClone Manager Headless**.
 
 ---
 
-## 📝 Configuration Methods
+## 📋 Configuration Reference
 
-You can configure the server using **Command Line Arguments** (Systemd/Manual) or **Environment Variables** (Docker/Systemd).
+You can configure the server using **Command Line Arguments** (Systemd/Binary) or **Environment Variables** (Docker).
 
-### 1. Command Line Options
-```bash
-rclone-manager-headless [OPTIONS]
-
-Options:
-  -H, --host <HOST>          Host address to bind to [default: 0.0.0.0]
-  -p, --port <PORT>          Port to listen on [default: 8080]
-  -u, --user <USER>          Username for Basic Authentication
-      --pass <PASS>          Password for Basic Authentication
-      --tls-cert <PATH>      Path to TLS certificate file
-      --tls-key <PATH>       Path to TLS key file
-  -h, --help                 Print help information
-
-```
-
-### 2. Environment Variables
-
-All flags have corresponding environment variables. These are ideal for Docker containers.
-
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `RCLONE_MANAGER_HOST` | Network interface IP to bind | `0.0.0.0` |
-| `RCLONE_MANAGER_PORT` | Port to listen on | `8080` |
-| `RCLONE_MANAGER_USER` | Username for Authentication | *(none)* |
-| `RCLONE_MANAGER_PASS` | Password for Authentication | *(none)* |
-| `RCLONE_MANAGER_TLS_CERT` | Path to TLS Certificate | *(none)* |
-| `RCLONE_MANAGER_TLS_KEY` | Path to TLS Private Key | *(none)* |
-| `RUST_LOG` | Logging verbosity | `info` |
+| Feature | Flag (Binary/Service) | Environment Variable (Docker) | Default |
+| :--- | :--- | :--- | :--- |
+| **Host IP** | `--host <IP>` | `RCLONE_MANAGER_HOST` | `0.0.0.0` |
+| **Port** | `--port <PORT>` | `RCLONE_MANAGER_PORT` | `8080` |
+| **Username** | `--user <NAME>` | `RCLONE_MANAGER_USER` | *(None)* |
+| **Password** | `--pass <PASS>` | `RCLONE_MANAGER_PASS` | *(None)* |
+| **TLS Cert** | `--tls-cert <PATH>` | `RCLONE_MANAGER_TLS_CERT` | *(None)* |
+| **TLS Key** | `--tls-key <PATH>` | `RCLONE_MANAGER_TLS_KEY` | *(None)* |
+| **Log Level** | *(N/A)* | `RUST_LOG` | `info` |
 
 ---
 
 ## 🐳 Docker Configuration
 
-The official `docker-compose.yml` supports **Profiles** to easily switch between configurations.
+The official [`docker-compose.yml`](https://raw.githubusercontent.com/Zarestia-Dev/rclone-manager/refs/heads/master/docker-compose.yml) uses **Profiles** to switch between modes easily.
 
-### 🔓 Profile: Default (No Auth)
+### 📂 Persisting Data (Required for all profiles)
+To ensure your Rclone remotes and settings are saved, you must map these volumes:
 
-Standard HTTP setup. Access via `http://IP:8080`.
+| Volume Name | Container Path | Description |
+| :--- | :--- | :--- |
+| **Config** | `/home/rclone-manager/.config/rclone` | Stores `rclone.conf` (Remotes) |
+| **Data** | `/home/rclone-manager/.local/share/com.rclone.manager.headless` | Stores app settings, logs, and job history |
+| **Certs** | `/app/certs` | *(Optional)* Read-only path for TLS certificates |
 
-```yaml
-services:
-  rclone-manager:
-    image: ghcr.io/zarestia-dev/rclone-manager:latest
-    ports:
-      - "8080:8080"
-      - "53682:53682" # Required for OAuth Redirects
-    volumes:
-      - rclone-config:/home/rclone-manager/.config/rclone
-      - rclone-manager-config:/home/rclone-manager/.local/share/com.rclone.manager.headless
-    profiles:
-      - "" # Runs by default
+### Profile 1: Default (No Auth)
+Standard HTTP setup on port `8080`.
 
-```
+* **Command:** `docker-compose up -d`
+* **URL:** `http://localhost:8080`
 
-### 🔐 Profile: Authentication (`auth`)
+### Profile 2: Authentication (`auth`)
+Secures the UI with a Basic Auth username and password.
 
-Secures the UI with a username and password.
-
-* **Run Command:** `docker-compose --profile auth up -d`
+* **Command:** `docker-compose --profile auth up -d`
 * **Configuration:**
-
-```yaml
-services:
-  rclone-manager-auth:
-    image: ghcr.io/zarestia-dev/rclone-manager:latest
+    Edit the environment variables in the `rclone-manager-auth` service:
+    ```yaml
     environment:
       - RCLONE_MANAGER_USER=admin
-      - RCLONE_MANAGER_PASS=changeme123 # <--- CHANGE THIS
-    ports:
-      - "8080:8080"
-      - "53682:53682"
-    profiles:
-      - auth
+      - RCLONE_MANAGER_PASS=changeme123  # <--- UPDATE THIS
+    ```
 
-```
+### Profile 3: HTTPS / TLS (`tls`)
+Runs the server with encryption. Note that this profile listens on port **8443** by default.
 
-### 🛡️ Profile: HTTPS / TLS (`tls`)
-
-Enables secure HTTPS connections. You must provide your own certificates.
-
-* **Run Command:** `docker-compose --profile tls up -d`
-* **Configuration:**
-
-```yaml
-services:
-  rclone-manager-tls:
-    image: ghcr.io/zarestia-dev/rclone-manager:latest
-    environment:
-      - RCLONE_MANAGER_PORT=8443
-      - RCLONE_MANAGER_TLS_CERT=/app/certs/cert.pem
-      - RCLONE_MANAGER_TLS_KEY=/app/certs/key.pem
-    volumes:
-      - ./certs:/app/certs:ro # Map your certs folder here
-    ports:
-      - "8443:8443"
-      - "53682:53682"
-    profiles:
-      - tls
-
-```
+* **Command:** `docker-compose --profile tls up -d`
+* **URL:** `https://localhost:8443`
+* **Setup:**
+    1. Place your `cert.pem` and `key.pem` files in a `./certs` folder on your host.
+    2. Ensure the volume mapping exists in your compose file:
+       ```yaml
+       volumes:
+         - ./certs:/app/certs:ro
+       ```
 
 ---
 
 ## ⚙️ Systemd Service Configuration
 
-If running via the native binary and Systemd, you configure settings by editing the service file.
+If you installed via the `.deb`, `.rpm`, or script, the service is managed by systemd. Service [file](https://raw.githubusercontent.com/Zarestia-Dev/rclone-manager/master/headless/rclone-manager-headless.service).
 
-1. **Edit Service:** `sudo nano /etc/systemd/system/rclone-manager-headless.service`
-2. **Modify `ExecStart`:** Add the desired flags.
-
-**Example: Auth enabled on Port 3000**
-
-```ini
-[Service]
-ExecStart=/usr/bin/rclone-manager-headless --port 3000 --user admin --pass MySecretPass
+**1. Edit the Service:**
+```bash
+sudo nano /etc/systemd/system/rclone-manager-headless.service
 
 ```
 
-3. **Apply Changes:**
+**2. Modify the `ExecStart` line:**
+Find the `[Service]` section. Add or remove flags to change the configuration.
+
+*Example: Changing port to 3000 and setting a custom password.*
+
+```ini
+[Service]
+# ...
+ExecStart=/usr/bin/rclone-manager-headless \
+    --host 0.0.0.0 \
+    --port 3000 \
+    --user admin \
+    --pass MySecretPass
+# ...
+
+```
+
+**3. Apply Changes:**
+
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl restart rclone-manager-headless
 
 ```
-
-
-
----
-
-## 💾 Volume Mounts
-
-To persist data, you must map the following paths.
-
-| Container Path | Host Mapping Example | Description |
-| :--- | :--- | :--- |
-| `/home/rclone-manager/.config/rclone` | `./rclone-config` | **Required.** Stores your remotes (`rclone.conf`). |
-| `/home/rclone-manager/.local/share/com.rclone.manager.headless` | `./app-data` | **Required.** Stores job history, settings, and logs. |
-| `/app/certs` | `./certs` | **Optional.** Location for TLS keys if using HTTPS. |
-| *(Any path)* | `/mnt/data` | **Optional.** Map your actual data folders to manage them. |
 
 ---
 
@@ -154,5 +107,45 @@ To persist data, you must map the following paths.
 
 When adding remotes that require browser authentication (like Google Drive, OneDrive, or Dropbox), Rclone needs to receive a callback token.
 
-* You **must** expose port `53682` in your Docker configuration.
-* If this port is blocked or not mapped, authentication with cloud providers will fail (the browser tab will hang on "Success" or "Connection Refused" while the app keeps waiting).
+* **Docker Users:** You **must** expose port `53682` (it is included in our default `docker-compose.yml`).
+* **Firewall:** Ensure your firewall (UFW/IPTables) allows incoming traffic on port `53682`.
+
+If this port is blocked, the authentication tab in your browser will hang or show "Connection Refused."
+
+---
+
+## 🔧 Troubleshooting
+
+<details>
+<summary><b>Docker Healthcheck Failing?</b></summary>
+
+The Docker container includes a healthcheck.
+
+* **Default Profile:** Checks `http://localhost:8080/api/health`
+* **Auth Profile:** Checks using `curl -u user:pass ...`
+* **TLS Profile:** Checks `https://...` with `-k` (insecure) to support self-signed certs.
+
+If the container shows `unhealthy`, check the logs:
+
+```bash
+docker logs rclone-manager-headless
+
+```
+
+</details>
+
+<details>
+<summary><b>Systemd Service Won't Start?</b></summary>
+
+Because RClone Manager uses Tauri/GTK, it requires a virtual display.
+
+1. Ensure `Xvfb` is installed on your system.
+2. Ensure the service file includes:
+```ini
+Environment="DISPLAY=:99"
+
+```
+
+
+
+</details>
