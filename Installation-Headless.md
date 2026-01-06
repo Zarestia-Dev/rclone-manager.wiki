@@ -71,12 +71,14 @@ Download and install directly on your Linux system.
 
 ### Downloads
 
-Visit the **[Releases Page](https://github.com/Zarestia-Dev/rclone-manager/releases/tag/headless-v0.1.9)** to get the latest `headless` tag (Version may be change. Desktop version and Headless version are same. You can check it for latest release).
+Visit the **[Releases Page](https://github.com/Zarestia-Dev/rclone-manager/releases)** to get the latest `headless` tag.
+*(Note: Headless builds often share version numbers with the Desktop release. Check the assets list for `headless` tagged packages.)*
 
 ### Debian / Ubuntu
 
 ```bash
-wget [https://github.com/Zarestia-Dev/rclone-manager/releases/download/headless-v0.1.8/rclone-manager-headless_0.1.8_amd64.deb](https://github.com/Zarestia-Dev/rclone-manager/releases/download/headless-v0.1.8/rclone-manager-headless_0.1.8_amd64.deb)
+# Example for v0.1.8 - Check releases page for the latest link
+wget https://github.com/Zarestia-Dev/rclone-manager/releases/download/headless-v0.1.8/rclone-manager-headless_0.1.8_amd64.deb
 sudo dpkg -i rclone-manager-headless_0.1.8_amd64.deb
 sudo apt-get install -f # Install dependencies (xvfb, gtk3, etc.)
 
@@ -85,7 +87,7 @@ sudo apt-get install -f # Install dependencies (xvfb, gtk3, etc.)
 ### Fedora / RHEL
 
 ```bash
-wget [https://github.com/Zarestia-Dev/rclone-manager/releases/download/headless-v0.1.8/rclone-manager-headless-0.1.8-1.x86_64.rpm](https://github.com/Zarestia-Dev/rclone-manager/releases/download/headless-v0.1.8/rclone-manager-headless-0.1.8-1.x86_64.rpm)
+wget https://github.com/Zarestia-Dev/rclone-manager/releases/download/headless-v0.1.8/rclone-manager-headless-0.1.8-1.x86_64.rpm
 sudo rpm -i rclone-manager-headless-0.1.8-1.x86_64.rpm
 
 ```
@@ -101,31 +103,33 @@ yay -S rclone-manager-headless
 
 ## ⚙️ Method 3: Systemd Service
 
-Run as a background service for automatic startup.
+Run the application as a background service for automatic startup.
 
-1. **Download Service File:**
-```bash
-wget [https://raw.githubusercontent.com/Zarestia-Dev/rclone-manager/master/headless/rclone-manager-headless.service](https://raw.githubusercontent.com/Zarestia-Dev/rclone-manager/master/headless/rclone-manager-headless.service)
+**1. Create Dedicated User:**
+Create the system user required by the service file.
 
-```
-
-
-2. **Create Dedicated User:**
 ```bash
 sudo useradd -r -m -s /bin/false -d /home/rclone-manager rclone-manager
 sudo chown -R rclone-manager:rclone-manager /home/rclone-manager
 
 ```
 
+**2. Download Service File:**
+Download the configuration directly to systemd ([File](https://raw.githubusercontent.com/Zarestia-Dev/rclone-manager/master/headless/rclone-manager-headless.service)).
 
-3. **Install & Enable:**
 ```bash
-sudo cp rclone-manager-headless.service /etc/systemd/system/
+sudo wget -O /etc/systemd/system/rclone-manager-headless.service https://raw.githubusercontent.com/Zarestia-Dev/rclone-manager/master/headless/rclone-manager-headless.service
+
+```
+
+**3. Enable & Start:**
+Reload the daemon and start the service.
+
+```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now rclone-manager-headless
 
 ```
-
 
 
 ---
@@ -141,7 +145,8 @@ docker-compose up -d
 ```
 
 **Binary:**
-Download the new `.deb`/`.rpm` and install it over the old one.
+Download the new `.deb`/`.rpm`/`.AppImage` and install it over the old one.
 
 **Systemd:**
-Restart the service after updating: `sudo systemctl restart rclone-manager-headless`.
+Restart the service after updating: `sudo systemctl restart rclone-manager-headless`
+
