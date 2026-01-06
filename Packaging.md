@@ -112,7 +112,7 @@ npm run tauri build -- --config src-tauri/tauri.conf.headless.json --features we
 
 ```
 
-* **Output:** `src-tauri/target/release/rclone-manager-headless` (Linux) or `.exe` (Windows).
+* **Output:** `src-tauri/target/release/rclone-manager-headless` (Linux) or `.exe` (Windows). I only build for linux but headless mode works as well on Windows and MacOS to.
 
 ### 2. Build the Docker Image
 
@@ -133,7 +133,7 @@ We utilize **GitHub Actions** to automate packaging for all platforms.
 ### 1. Desktop Releases
 
 * **Workflow:** `.github/workflows/release.yml`
-* **Trigger:** Pushing a tag (e.g., `v0.1.9`).
+* **Trigger:** Manual (`workflow_dispatch`).
 * **Actions:** Builds Windows, macOS, and Linux assets simultaneously and uploads them to the release page.
 
 ### 2. Headless Releases
