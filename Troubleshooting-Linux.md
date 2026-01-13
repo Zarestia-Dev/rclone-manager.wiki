@@ -101,8 +101,9 @@ Flatpak uses strict sandboxing. **RClone Manager normally works without addition
 | `~/.config/autostart:create` | Allows creating autostart entries                 | “Start on login” feature     |
 | `home`                       | Grants access to the user’s entire home directory | Mounting anywhere in `$HOME` |
 
-> **Note:** After granting specific path permissions, you need to reconfigure your paths in RClone Manager. The application initially accessed locations through Flatpak's sandboxed portal paths (temporary virtual paths). Once you grant direct filesystem permissions, these portal paths are replaced with actual system paths and the temporary paths become invalid.
-
+**Note:**
+* **Restart Required:** You must close and reopen the application after granting or changing permissions for them to take effect.
+* **Reconfiguration:** After granting specific path permissions, you may need to reconfigure your paths in Rclone Manager. The application initially accessed locations through Flatpak's sandboxed portal paths (temporary virtual paths). Once you grant direct filesystem permissions, these portal paths are replaced with actual system paths, and the previous temporary paths become invalid.
 ---
 
 ## ⚙️ Granting Permissions
