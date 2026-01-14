@@ -191,6 +191,42 @@ Look for:
 
 ---
 
+## 🚫 Issue 3: Fusermount Error (allow_other)
+
+This issue occurs when you try to use the `--allow-other` flag (e.g., to share mounts with Docker, Plex, or other users) but your system is not configured to allow it.
+
+### 🧠 Symptoms
+
+* Mounting fails with an error log similar to:
+```
+fusermount: option allow_other only allowed if 'user_allow_other' is set in /etc/fuse.conf
+```
+
+### ⚙️ Cause
+
+This is a **Linux system security feature**, not a bug in RClone Manager. By default, standard users are not allowed to mount file systems that other users (including root or system services) can access.
+
+### 🧯 Solution: Edit Fuse Configuration
+
+You need to enable the `user_allow_other` option in your system's FUSE configuration.
+
+1. Open the configuration file with a text editor (requires sudo/root):
+```bash
+sudo nano /etc/fuse.conf
+```
+
+
+2. Look for the line that says `#user_allow_other`.
+3. **Uncomment it** by removing the `#` at the start, so it looks like this:
+```conf
+user_allow_other
+```
+
+4. Save the file (`Ctrl+O`, `Enter`) and exit (`Ctrl+X`).
+5. Try mounting again in RClone Manager. No restart is usually required.
+
+---
+
 ## 📚 Need More Help?
 
 If issues persist:
