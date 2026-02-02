@@ -9,7 +9,6 @@
 * **[Installation](Installation)** – Windows, macOS, and Linux desktop guides.
 * **[Installation - Headless](Installation-Headless)** – Docker, NAS, and Server setup.
 * **[Configuration](Configuration)** – Initial setup and connecting remotes.
-* **[Supported Providers](Supported-Providers)** – Guides for Google Drive, S3, OneDrive, etc.
 
 ---
 
