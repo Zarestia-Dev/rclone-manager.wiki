@@ -225,6 +225,28 @@ user_allow_other
 4. Save the file (`Ctrl+O`, `Enter`) and exit (`Ctrl+X`).
 5. Try mounting again in RClone Manager. No restart is usually required.
 
+### 🧯 Solution when running Headless (Docker)
+
+You need to enable the `user_allow_other` option in the Docker container' FUSE configuration.
+
+1. Create a fuse.conf file somewhere in your home directory (or anywhere really):
+```bash
+sudo nano $HOME/fuse.conf
+```
+
+2. Add a single line in that file:
+```conf
+user_allow_other
+```
+
+4. Save the file (`Ctrl+O`, `Enter`) and exit (`Ctrl+X`).
+
+5. Change the command you use to run the Docker container, to mount this new file as `/etc/fuse.conf`:
+
+```bash
+docker run ... -v /home/you/fuse.conf:/etc/fuse.conf ...
+```
+
 ---
 
 ## 📚 Need More Help?
