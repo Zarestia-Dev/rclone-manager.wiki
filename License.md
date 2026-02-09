@@ -30,5 +30,6 @@ RClone Manager relies on several amazing open-source projects. We are grateful t
 | **[Tauri](https://tauri.app/)** | MIT / Apache 2.0 | The framework used to build the desktop application backend. |
 | **[Angular](https://angular.io/)** | MIT | The web framework used for the user interface. |
 | **[FontAwesome](https://fontawesome.com/)** | CC BY 4.0 / SIL OFL | Icons used throughout the application. |
+| **[MoreWaita](https://github.com/somepaulo/MoreWaita)** | GPLv3 | Icons used in file browser (Nautilus Component). |
 
 *All other trademarks and copyrights are the property of their respective owners.*
