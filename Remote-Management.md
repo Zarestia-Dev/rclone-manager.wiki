@@ -1,9 +1,3 @@
-This looks like a great start! I've polished the language to give it that "witty, slightly dry, yet helpful" tone you're looking for—think GLaDOS from *Portal* or the *Stanley Parable* narrator—while keeping all your technical instructions and images intact.
-
-I've also centered the images and organized the sections for better readability.
-
----
-
 # Creating a New Remote
 
 Adding a new remote is the mandatory first step toward digital enlightenment—or at least managing your cloud storage with **Rclone Manager**. This guide will walk you through tethering your preferred cloud provider (Google Drive, Dropbox, S3, etc.) to the application.
