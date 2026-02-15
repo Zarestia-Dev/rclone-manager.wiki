@@ -1,6 +1,28 @@
-# Creating a New Remote
+# Creating and Managing Remotes
 
-Adding a new remote is the mandatory first step toward digital enlightenment—or at least managing your cloud storage with **Rclone Manager**. This guide will walk you through tethering your preferred cloud provider (Google Drive, Dropbox, S3, etc.) to the application.
+Welcome to the command center. This page covers everything from birth to death of your remotes, that is.
+
+## 🔎 Quick Navigation
+
+* **Adding Remotes:**
+* [The Quick Way (Google Drive, Dropbox, OneDrive)
+](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#2-the-quick-remote-modal)
+* [The Detailed Way (S3, SFTP, Mega, etc.)](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#3-the-detailed-remote-add-modal)
+
+
+* **Managing Remotes:**
+* Editing Configurations
+* [[Renaming & Cloning](https://www.google.com/search?q=%236-other-remote-actions)](https://www.google.com/search?q=%236-other-remote-actions)
+* [[Viewing Logs](https://www.google.com/search?q=%236-other-remote-actions)](https://www.google.com/search?q=%236-other-remote-actions)
+* **[[Deleting a Remote](https://www.google.com/search?q=%236-other-remote-actions)](https://www.google.com/search?q=%236-other-remote-actions)**
+
+
+* **Security:**
+* [[Encrypting your Config (Keyring Support)](https://www.google.com/search?q=%237-securing-your-configuration-encryption)](https://www.google.com/search?q=%237-securing-your-configuration-encryption)
+
+
+
+---
 
 ## 1. Initiating the Process
 
@@ -214,3 +236,14 @@ From this tab, you can also:
 * **Remove Encryption:** If you decide you enjoy living dangerously (not recommended).
 
 Your configuration is now encrypted. You may proceed with your digital life, secure in the knowledge that your school notes are safe from everyone including, most likely, yourself.
+
+---
+
+### Related Documentation
+
+Now that your remote is securely established, you may want to learn how to actually use it.
+
+* [Sync and Transfer](https://github.com/Zarestia-Dev/rclone-manager/wiki/Sync-and-Transfer)
+* [Mounting](https://github.com/Zarestia-Dev/rclone-manager/wiki/Mounting)
+* [Scheduler](https://github.com/Zarestia-Dev/rclone-manager/wiki/Scheduler)
+* [Troubleshooting](https://github.com/Zarestia-Dev/rclone-manager/wiki/Troubleshooting)
