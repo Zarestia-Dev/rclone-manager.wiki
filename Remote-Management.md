@@ -1,6 +1,6 @@
 # Creating and Managing Remotes
 
-Welcome to the command center. This page covers the entire lifecycle of your remotes—from their glorious creation to their inevitable deletion.
+Welcome to the command center. This page covers the entire lifecycle of your remotes from their glorious creation to their inevitable deletion.
 
 If you are in a panic and just need to find out how to delete a remote, or if you simply lack the attention span for my meticulously crafted guide, use the directory below.
 
@@ -21,7 +21,7 @@ If you are in a panic and just need to find out how to delete a remote, or if yo
 <img height="500" alt="New Remote UI" src="https://github.com/user-attachments/assets/8bb35a82-1a14-4e12-bc65-ce4ca6e4f41c" />
 </p>
 
-Adding a new remote is the mandatory first step toward digital enlightenment—or at least managing your cloud storage with **Rclone Manager**.
+Adding a new remote is the mandatory first step toward digital enlightenment or at least managing your cloud storage with **Rclone Manager**.
 
 To begin, navigate to the **Remotes** section from the main dashboard.
 
@@ -187,7 +187,7 @@ There are further operations available, tucked away in the vertical three-dot me
 Let us review your options:
 
 * **Display on Tray:** By default, new remotes demand attention and appear in your system tray. If you prefer them to suffer in silence out of sight, disable this toggle.
-* **Logs:** Not just any logs—logs filtered *exclusively* for this remote. Imagine having to sift through hundreds of lines of global application text just to find out why your specific remote failed to sync. Now, you don't have to. You're welcome.
+* **Logs:** Not just any logs, logs filtered *exclusively* for this remote. Imagine having to sift through hundreds of lines of global application text just to find out why your specific remote failed to sync. Now, you don't have to. You're welcome.
 
 <p align="center">
 <img height="500" alt="Remote Logs" src="https://github.com/user-attachments/assets/1fb97c6a-89ff-4459-a31e-316b452905e6" />
