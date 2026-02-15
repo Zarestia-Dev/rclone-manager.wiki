@@ -76,3 +76,86 @@ By default, I have hidden the most terrifying advanced configuration fields to p
 > **A Note on Security:** If "Restrict Values" is enabled in your settings (and it is, by default), you cannot copy, paste, or cut password inputs. You also cannot see them. This is for your own protection. I strongly recommend leaving this enabled, especially if you are operating in a headless environment.
 
 **Navigation Tip:** Use the icon bar at the top to skip between the different configuration categories like Mount, Sync, and Advanced settings. Efficiency is key.
+
+Since Mega is far too proud for browser-based OAuth, saving this remote does not open a web page. Instead, Rclone simply attempts a direct connection. If your manual inputs were correct, the remote is immediately added to your arsenal.
+
+<p align="center">
+<img height="630" width="800" alt="Remote Added Success" src="[https://github.com/user-attachments/assets/35f8eb0b-d208-4e03-8902-01cd8a6b7b0b](https://github.com/user-attachments/assets/35f8eb0b-d208-4e03-8902-01cd8a6b7b0b)" />
+</p>
+
+---
+
+## 4. Editing a Remote
+
+You have successfully added a remote. Adequate progress. But what if you make a mistake, or simply change your mind? Rclone Manager graciously allows you to edit your remotes. Even remotes created outside of this application via the command line are supported. We do not discriminate against manually typed configs; we merely pity them.
+
+First, you must locate your remote. If you only have a few, click the remote from the Quick Remote Access menu. If you have hoarded an excessive number of remotes, click the "hamburger" menu icon in the top left (just below the title bar) to open the sidebar. Next to the "Remotes" title, there is a hidden search toggle. Click it, type your query, and marvel at the efficiency of finding things quickly.
+
+<p align="center">
+<img height="500" alt="Search Remote" src="https://github.com/user-attachments/assets/f0770f25-44bd-45f2-9f42-3bd62254aaa5" />
+</p>
+
+Once found, click outside the sidebar to close it and view the remote's details. Here you can monitor your digital footprint: storage space used, active jobs (sync, mount, etc.), and the "Remote Configuration" accordion panel. It is currently collapsed to save screen space and protect you from feeling overwhelmed. Click to expand it.
+
+<p align="center">
+<img height="500" alt="Remote Details" src="https://github.com/user-attachments/assets/107e3ad1-3f02-4988-b2a1-42901b6bc571" />
+</p>
+
+Ah, there it is: the **"Edit Configuration"** button. Click it to enter the editing interface.
+
+<p align="center">
+<img height="500" alt="Edit Configuration" src="https://github.com/user-attachments/assets/3b44242a-1778-431d-b15a-36f03c36dce2" />
+</p>
+
+You might notice this looks exactly like the Detailed Remote Add modal. That is because it is the exact same modal, recycled for your convenience.
+
+However, you will find that the **Remote Name** and **Remote Type** are locked. Those are permanent choices. If you suffer from regret regarding the name, please proceed to the "Clone Remote" feature discussed in Section 6. You can, however, alter all other configurations.
+
+I will leave mine as is, because my initial configuration was flawless. Let us close this modal.
+
+---
+
+## 5. Quick Actions
+
+Back on the remote details page, direct your attention to the icons at the top. They may look like passive status indicators, but they are actually interactive **Quick Actions**.
+
+<p align="center">
+<img alt="Quick Actions Indicators" src="https://github.com/user-attachments/assets/0721de47-56fb-4b53-b70b-f6224898cc74" />
+</p>
+
+By default, Rclone Manager provides "Mount, Sync, and Bisync" as your quick actions. You are allowed a maximum of three. This arbitrary limit exists to maintain UI harmony and prevent you from cluttering the interface.
+
+<p align="center">
+<img alt="Quick Actions Selection" src="https://github.com/user-attachments/assets/cc9f8067-a3f8-46aa-9642-02be39d37411" />
+</p>
+
+Crucially, selecting these actions here also updates your system tray menu, allowing you to trigger operations without even opening the main application window. Efficiency at its finest.
+
+---
+
+## 6. Other Remote Actions
+
+There are further operations available, tucked away in the vertical three-dot menu in the top right corner.
+
+<p align="center">
+<img height="500" alt="Three Dot Menu" src="https://github.com/user-attachments/assets/edd155e0-eccd-48c5-bc10-926c27b6f7ea" />
+</p>
+
+Let us review your options:
+
+* **Display on Tray:** By default, new remotes demand attention and appear in your system tray. If you prefer them to suffer in silence out of sight, disable this toggle.
+* **Logs:** Not just any logs—logs filtered *exclusively* for this remote. Imagine having to sift through hundreds of lines of global application text just to find out why your specific remote failed to sync. Now, you don't have to. You're welcome.
+
+<p align="center">
+<img height="500" alt="Remote Logs" src="https://github.com/user-attachments/assets/1fb97c6a-89ff-4459-a31e-316b452905e6" />
+</p>
+
+* **Clone Remote:** Remember my earlier lecture about the permanence of Remote Names in Edit Mode? If the regret is truly unbearable, use this option. It duplicates your configuration, allowing you to bestow a new name upon it. You still cannot change the remote *type*, however. We are cloning data, not performing digital alchemy.
+
+<p align="center">
+<img height="500" alt="Clone Remote" src="https://github.com/user-attachments/assets/5c737cb9-5fbf-456e-ba83-940b37cf4bca" />
+</p>
+
+* **Export Configuration:** You can export the configuration for this *single remote*. This is extremely useful if you need to back up a specific setup or share it with a similarly competent user.
+* **Reset Settings:** This does not destroy your core remote configuration; it merely wipes your customized Mount, Serve, and Sync preferences back to their factory defaults. A clean slate for your operational parameters.
+* **Delete Remote:** The nuclear option. Use it if you must. I will not mourn the deleted data, but you might.
