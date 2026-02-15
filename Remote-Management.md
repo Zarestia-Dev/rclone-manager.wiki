@@ -101,3 +101,72 @@ Rclone Manager handles this in a separate process. If you hit "Cancel," your oth
 </p>
 
 **Congratulations!** You've added your first remote. It’s mounted, it’s configured, and it’s ready to obey your commands.
+
+---
+
+## 3. The Detailed Remote Add Modal
+
+So, you’ve mastered the Quick Remote. How efficient of you. But perhaps you crave more control. Perhaps you want to dive into the deep end of the **Advanced Remote Configuration**. The Detailed Remote modal contains every single remote type supported by `Rclone` (and there are many). It also allows you to micromanage every detail of that connection.
+
+Access the modal via the **"+"** icon in the top left, and select **"Detailed Remote"**.
+
+<p align="center">
+<img height="500" alt="Detailed UI" src="https://github.com/user-attachments/assets/1eea1a40-9787-4037-becb-70467a93ac1c" />
+</p>
+
+For this experiment, let's add a **Mega** remote:
+
+<p align="center">
+<img height="500" alt="Mega Selection" src="https://github.com/user-attachments/assets/8b73a048-fc4d-4a74-897f-5155b019b061" />
+</p>
+
+Unlike Google Drive, Mega does not believe in the luxury of "OAuth" or opening browsers for you. You must configure it manually.
+
+By default, I have hidden the most terrifying advanced configuration fields to prevent unnecessary confusion. However, if you choose to enable them, I have organized them into a pleasing blue-background section that even counts the fields for you. Why did I add a counter? Let’s just call it "data appreciation."
+
+<p align="center">
+<img height="500" alt="Advanced Fields" src="https://github.com/user-attachments/assets/18a2ebad-e74a-4ff2-90d3-5dac7deb7b85" />
+</p>
+
+> [!IMPORTANT]
+> **A Note on Security:** If "Restrict Values" is enabled in your settings (and it is, by default), you cannot copy, paste, or cut password inputs. You also cannot see them. This is for your own protection. I strongly recommend leaving this enabled, especially if you are operating in a headless environment.
+
+**Navigation Tip:** Use the icon bar at the top to skip between different configuration categories. Efficiency is key.
+
+### 3.1 Mount Configuration
+
+<p align="center">
+<img height="500" alt="Mount Config" src="https://github.com/user-attachments/assets/172f4bc6-da2d-4a7d-ad9f-e1399162bd6e" />
+</p>
+
+This section may look similar to the Quick modal, but it contains several professional upgrades.
+
+#### Profile Management
+
+<p align="center">
+<img height="200" alt="Profile Management" src="https://github.com/user-attachments/assets/63c3da8d-d6fe-416f-b603-69773e183c2d" />
+</p>
+
+You can now create multiple **Profiles**. This allows you to mount the same remote in different locations with different parameters, or wire up specific VFS, Filter, and Backend profiles. It’s your storage; use it how you see fit.
+
+#### Mount Types
+
+The available mount types will vary depending on your Operating System and installed FUSE drivers. On my Arch Linux system, it looks like this:
+
+<p align="center">
+<img height="200" alt="Mount Types" src="https://github.com/user-attachments/assets/1403f597-7280-41c9-8f94-6b1d0e69b9a3" />
+</p>
+
+If you aren't sure which one to pick, leave it empty. Rclone will make an educated guess for you. If you are feeling studious, you can consult the [Rclone Mount Wiki](https://rclone.org/commands/rclone_mount/) to see which one suits your needs.
+
+#### Mount Options
+
+I have taken the liberty of organizing the vast list of [Rclone Mount Options](https://rclone.org/commands/rclone_mount/#options) into a user-friendly interface.
+
+<p align="center">
+<img height="500" alt="Mount Options List" src="https://github.com/user-attachments/assets/a6c60bc6-15e7-428c-bc92-99293c242c83" />
+</p>
+
+No need to type out complex strings or boolean values manually. You will notice an **orange button** next to each field; this is your "Reset to Default" button. Feel free to experiment, you can always undo your mistakes with a single click.
+
+*Technical Footnote:* You might see the orange "Edited" button on an input you haven't touched yet. This occurs because RClone Manager fetches these values via the Rclone Remote Control (RC) as JSON. Occasionally, the value returned (e.g., `true`) doesn't perfectly match the default placeholder (e.g., `null`). Rest assured, this is a cosmetic discrepancy and will not affect your configuration.
