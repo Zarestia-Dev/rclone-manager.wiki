@@ -102,7 +102,7 @@ By default, I have hidden the most terrifying advanced configuration fields to p
 Since Mega is far too proud for browser-based OAuth, saving this remote does not open a web page. Instead, Rclone simply attempts a direct connection. If your manual inputs were correct, the remote is immediately added to your arsenal.
 
 <p align="center">
-<img height="630" width="800" alt="Remote Added Success" src="[https://github.com/user-attachments/assets/35f8eb0b-d208-4e03-8902-01cd8a6b7b0b](https://github.com/user-attachments/assets/35f8eb0b-d208-4e03-8902-01cd8a6b7b0b)" />
+<img height="500" alt="Remote Added Success" src="https://github.com/user-attachments/assets/35f8eb0b-d208-4e03-8902-01cd8a6b7b0b" />
 </p>
 
 ---
