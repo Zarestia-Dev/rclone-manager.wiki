@@ -4,21 +4,21 @@ Welcome to the command center. This page covers everything from birth to death o
 
 ## 🔎 Quick Navigation
 
-* **Adding Remotes:**
+**Adding Remotes:**
 * [The Quick Way (Google Drive, Dropbox, OneDrive)
 ](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#2-the-quick-remote-modal)
 * [The Detailed Way (S3, SFTP, Mega, etc.)](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#3-the-detailed-remote-add-modal)
 
 
-* **Managing Remotes:**
-* Editing Configurations
-* [[Renaming & Cloning](https://www.google.com/search?q=%236-other-remote-actions)](https://www.google.com/search?q=%236-other-remote-actions)
-* [[Viewing Logs](https://www.google.com/search?q=%236-other-remote-actions)](https://www.google.com/search?q=%236-other-remote-actions)
-* **[[Deleting a Remote](https://www.google.com/search?q=%236-other-remote-actions)](https://www.google.com/search?q=%236-other-remote-actions)**
+**Managing Remotes:**
+* [Editing Configurations](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#4-editing-a-remote)
+* [Renaming & Cloning](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#6-other-remote-actions)
+* [Viewing Logs](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#6-other-remote-actions)
+* [**Deleting Remote**](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#6-other-remote-actions)
 
 
-* **Security:**
-* [[Encrypting your Config (Keyring Support)](https://www.google.com/search?q=%237-securing-your-configuration-encryption)](https://www.google.com/search?q=%237-securing-your-configuration-encryption)
+**Security:**
+* [Encrypting your Config (Keyring Support)](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#7-securing-your-configuration-encryption)
 
 
 
