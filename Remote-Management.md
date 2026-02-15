@@ -159,3 +159,58 @@ Let us review your options:
 * **Export Configuration:** You can export the configuration for this *single remote*. This is extremely useful if you need to back up a specific setup or share it with a similarly competent user.
 * **Reset Settings:** This does not destroy your core remote configuration; it merely wipes your customized Mount, Serve, and Sync preferences back to their factory defaults. A clean slate for your operational parameters.
 * **Delete Remote:** The nuclear option. Use it if you must. I will not mourn the deleted data, but you might.
+
+---
+
+## 7. Securing Your Configuration (Encryption)
+
+So, we have our access tokens. We can access our data, including those beautiful school notes you swore you'd read but never did. However, there is a vulnerability. By default, Rclone stores your configuration file as **plain text**. Terrifying, isn't it? Anyone with access to your computer could simply open the file and read your secrets.
+
+But fear not. Rclone Manager allows us to encrypt the configuration file, rendering it useless to prying eyes.
+
+### 7.1 Accessing the Backend Manager
+
+First, return to the main **Home** page. Look for the icon in the top left, right next to the "Add Remote" button. It resembles the Rclone logo, but with a filled circle. Click it.
+
+<p align="center">
+<img height="500" alt="Home Button" src="https://github.com/user-attachments/assets/7f5ddb3c-8692-44f1-a7e2-7d112c35ff21" />
+</p>
+
+You will see a green dot on the app logo and the text **"Local"**. Click this text. Ta-da!
+
+<p align="center">
+<img height="500" alt="Backend Selector" src="https://github.com/user-attachments/assets/1df20bea-59d6-41cd-9612-a639feff6e84" />
+</p>
+
+*Side Note:* You can technically access other Rclone instances on your NAS, your Mother’s PC, or some other remote device via this menu. However, for now, we must focus on securing your **Local** environment.
+
+### 7.2 Editing the Local Backend
+
+Locate the **Pencil Icon** next to the "Local" entry. This allows us to edit the backend configuration.
+
+> **Note:** Rclone does not support editing or encrypting *remote* backend configurations through this specific interface. Stick to the local one for now.
+
+**Useful Tip:** If you are curious about where this configuration file actually lives on your hard drive, hover your mouse over the green file icon at the start of the input field. The path will reveal itself.
+
+<p align="center">
+<img height="500" alt="Config Path Hover" src="https://github.com/user-attachments/assets/c2616fcf-c412-4341-8063-d2c09ff2f4e8" />
+</p>
+
+### 7.3 Enabling Encryption
+
+Now, navigate to the **Security** tab in the modal. If you haven't touched this before, the status will likely read "Not Encrypted." Let’s fix that immediately.
+
+<p align="center">
+<img height="500" alt="Security Tab" src="https://github.com/user-attachments/assets/f4df1115-e167-43d9-b814-0a27ce83aff1" />
+</p>
+
+Ah, much better.
+
+You will notice a checkbox indicating **"Password stored in keyring"**. This is a crucial feature. It means your encryption password is saved securely in your Operating System's native password manager (e.g., GNOME Keyring, Windows Credential Manager, macOS Keychain), rather than in some flimsy JSON file that anyone can read.
+
+From this tab, you can also:
+
+* **Change the Password:** If you feel your current password has been compromised.
+* **Remove Encryption:** If you decide you enjoy living dangerously (not recommended).
+
+Your configuration is now encrypted. You may proceed with your digital life, secure in the knowledge that your school notes are safe from everyone including, most likely, yourself.
