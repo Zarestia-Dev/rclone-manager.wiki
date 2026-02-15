@@ -1,26 +1,17 @@
 # Creating and Managing Remotes
 
-Welcome to the command center. This page covers everything from birth to death of your remotes, that is.
+Welcome to the command center. This page covers the entire lifecycle of your remotes—from their glorious creation to their inevitable deletion.
 
-## 🔎 Quick Navigation
+If you are in a panic and just need to find out how to delete a remote, or if you simply lack the attention span for my meticulously crafted guide, use the directory below.
 
-**Adding Remotes:**
-* [The Quick Way (Google Drive, Dropbox, OneDrive)
-](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#2-the-quick-remote-modal)
-* [The Detailed Way (S3, SFTP, Mega, etc.)](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#3-the-detailed-remote-add-modal)
+## 🗂️ The "I'm in a Hurry" Directory
 
-
-**Managing Remotes:**
-* [Editing Configurations](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#4-editing-a-remote)
-* [Renaming & Cloning](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#6-other-remote-actions)
-* [Viewing Logs](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#6-other-remote-actions)
-* [**Deleting Remote**](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#6-other-remote-actions)
-
-
-**Security:**
-* [Encrypting your Config (Keyring Support)](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#7-securing-your-configuration-encryption)
-
-
+* **[I want to Add a simple remote (Drive, Dropbox) ➔](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#2-the-quick-remote-modal)**
+* **[I want to Add an advanced remote (S3, Mega, etc.) ➔](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#3-the-detailed-remote-add-modal)**
+* **[I need to use Interactive Setup (OneDrive, etc.) ➔](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#5-using-the-interactive-configuration)**
+* **[I want to Edit my remote's config ➔](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#4-editing-a-remote)**
+* **[I want to Delete a remote ➔](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#6-other-remote-actions)**
+* **[I want to Encrypt my passwords ➔](https://github.com/Zarestia-Dev/rclone-manager/wiki/Remote-Management/#7-securing-your-configuration-encryption)**
 
 ---
 
@@ -30,11 +21,15 @@ Welcome to the command center. This page covers everything from birth to death o
 <img height="500" alt="New Remote UI" src="https://github.com/user-attachments/assets/8bb35a82-1a14-4e12-bc65-ce4ca6e4f41c" />
 </p>
 
+Adding a new remote is the mandatory first step toward digital enlightenment—or at least managing your cloud storage with **Rclone Manager**.
+
 To begin, navigate to the **Remotes** section from the main dashboard.
 
 * Look for the **"+" (Add)** button in the top left corner.
 * If you haven't added any remotes yet (how lonely), you will see two prominent buttons in the center of the UI.
 * You have two paths to choose from: **"Add Quick Remote"** or **"Add Detailed Remote."** Both will open the Remote Creation Wizard (or "The Modal," as I like to call it).
+
+---
 
 ## 2. The Quick Remote Modal
 
@@ -46,9 +41,9 @@ As the name implies, the Quick Remote modal is for those who value their time. T
 
 Simply search for your provider in the **"Remote type"** dropdown. The app will assign a default name to your remote, but feel free to rename it if "drive-1" doesn't satisfy your creative urges.
 
-> **Note:** For more complex setups like OneDrive and iCloud Drive, you might need "Interactive Configuration." We shall discuss that later in **Section 4**.
+> **Note:** For more complex setups like OneDrive and iCloud Drive, you might need "Interactive Configuration." We shall discuss that in **Section 3.5**.
 
-## 2.1 Finalizing the Remote
+### 2.1 Finalizing the Remote
 
 <p align="center">
 <img height="500" alt="Final Config" src="https://github.com/user-attachments/assets/40a5a542-5261-4a41-b279-2c9fea791c27" />
@@ -104,6 +99,32 @@ Since Mega is far too proud for browser-based OAuth, saving this remote does not
 <p align="center">
 <img height="500" alt="Remote Added Success" src="https://github.com/user-attachments/assets/35f8eb0b-d208-4e03-8902-01cd8a6b7b0b" />
 </p>
+
+---
+
+## 3.5 Using the Interactive Configuration
+
+Let us discuss "Interactive Configuration." This is not your standard "click a button, get a token, and go to sleep" setup. This mimics the native Rclone terminal experience, but elevated with Rclone Manager's aesthetic superiority. Let's use OneDrive as our test subject.
+
+<p align="center">
+<img height="500" alt="Interactive Setup OneDrive" src="https://github.com/user-attachments/assets/9915773c-7291-418d-9637-b1ecf44f74c2" />
+</p>
+
+It does not matter which modal you initiate this from; the underlying logic remains identical (I am not lazy; it is called consistent UI design). When you start this setup, it will not handle everything automatically. It will interrogate you with a series of questions.
+
+<p align="center">
+<img height="500" alt="Interactive Prompts 1" src="https://github.com/user-attachments/assets/e84b907c-5f0b-4e0a-8f4a-f69fac1c70b8" />
+</p>
+
+First, it will demand that you open a browser to connect, exactly like the Rclone CLI configuration.
+
+<p align="center">
+<img height="500" alt="Interactive Prompts 2" src="https://github.com/user-attachments/assets/0114ca95-8b5d-4efc-8363-bb68da83ba5b" />
+</p>
+
+Then, it will ask for configuration specifics, such as your Drive Type, Drive ID, and so forth. Finally, the interrogation ends. Unlike the CLI, this wizard will *not* pester you with "Do you want to edit advanced configurations?" at the very end. It purely handles the connection setup.
+
+This interactive logic is necessary for providers like OneDrive, which require you to select specific Drive IDs *after* obtaining the initial web token (unlike Google Drive, which kindly finishes the process immediately).
 
 ---
 
