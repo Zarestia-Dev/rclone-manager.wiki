@@ -173,5 +173,6 @@ As you can see, this is the exact same interface as the Detailed Remote Add moda
 
 Now that your drive is mounted, you might want to automate some actual file transfers or configure caching.
 
+* [Rclone Mount](https://rclone.org/commands/rclone_mount)
 * [Sync and Transfer](https://github.com/Zarestia-Dev/rclone-manager/wiki/Sync-and-Transfer)
 * [Troubleshooting](https://github.com/Zarestia-Dev/rclone-manager/wiki/Troubleshooting)
