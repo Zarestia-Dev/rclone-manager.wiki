@@ -4,6 +4,16 @@ Mounting is the art of tricking your operating system into believing that your r
 
 This guide will instruct you on how to attach, configure, and safely detach your remotes using RClone Manager.
 
+## 🗂️ Quick Navigation
+
+* [Prerequisites (Read this first)](#%EF%B8%8F-prerequisites-the-reality-of-operating-systems)
+* [Configuring a Mount (Quick Method)](#1-configuring-a-mount-during-setup-quick-remote-modal)
+* [Configuring a Mount (Detailed / Advanced Method)](https://www.google.com/search?q=%232-detailed-remote-add-modal)
+* [Monitoring the Mount Status](https://www.google.com/search?q=%233-overview-mount-status)
+* [Editing an Existing Mount](https://www.google.com/search?q=%234-editing-configuration)
+
+---
+
 ## ⚠️ Prerequisites: The Reality of Operating Systems
 
 Before you attempt to mount anything, you must understand that your operating system is not magic. It requires drivers to understand virtual file systems. If you skip this step, RClone Manager will fail, and it will be your fault.
@@ -76,14 +86,14 @@ The available mount types are dictated by Rclone and the specific FUSE implement
 <img width="500" alt="Mount Types" src="https://github.com/user-attachments/assets/f51d576b-2b67-4292-8ff5-b8a32fa7f320" />
 </p>
 
-Every Mount Type serves a different architectural purpose. You can consult the official Rclone documentation (or interrogate an AI) to determine the differences. If you do not know which one to select, simply **leave it empty**. Rclone will automatically select the best default method for your system. There is no need to over complicate things unnecessarily.
+Every Mount Type serves a different architectural purpose. You can consult the official Rclone documentation (or interrogate an AI) to determine the differences. If you do not know which one to select, simply **leave it empty**. Rclone will automatically select the best default method for your system. There is no need to overcomplicate things unnecessarily.
 
 ### 2.3 Mount Flags
 
 Now we arrive at the truly advanced section: the raw Rclone mount flags.
 
 <p align="center">
-<img width="675" height="726" alt="Mount Flags" src="https://github.com/user-attachments/assets/f3085d92-4947-4baf-9724-185e7359a094" />
+<img height="500" alt="Mount Flags" src="https://github.com/user-attachments/assets/f3085d92-4947-4baf-9724-185e7359a094" />
 </p>
 
 These fields represent the complete arsenal of mount flags supported by Rclone RC.
@@ -94,3 +104,74 @@ When you edit a value here, an **Orange Icon Button** will appear next to the in
 
 > [!NOTE]
 > **Why is the Orange Button active on inputs I haven't touched?** > Because RClone Manager fetches these values dynamically via JSON, occasionally Rclone's internal reported value (e.g., `true`) does not perfectly match the UI's default placeholder (e.g., `null`). RClone Manager handles the vast majority of these discrepancies gracefully, but a few may slip through. Rest assured, this is purely a cosmetic quirk and will cause absolutely zero operational problems.
+
+---
+
+## 3. Overview Mount Status
+
+Once your remote is successfully created and mounted, you will want to monitor it.
+
+Navigate to your remote's details page. On the top title bar, you will see a series of centered buttons. The "Home" icon is selected by default. Next to it is a slightly unusual icon—I call it the "Mount Icon" (it looks somewhat like an NFC symbol). Click it.
+
+<p align="center">
+<img height="500" alt="Mount Overview UI" src="https://github.com/user-attachments/assets/0d5973d1-12a1-403d-bbb0-68a64a16846c" />
+</p>
+
+This is your dedicated Mount Control Panel. Let's expand it and review the contents:
+
+<p align="center">
+<img width="1500" alt="Mount Details Expanded" src="https://github.com/user-attachments/assets/80d1261a-5a4f-4bbc-8ba0-1749f40897b7" />
+</p>
+
+Here you can view the Source and Destination paths. If the remote is actively mounted, clicking the **folder icon** will immediately open the mounted path in your native file explorer. If the remote is unmounted, this icon will be disabled.
+
+### The Storage Discrepancy
+
+You may notice a Disk Usage indicator here. "Wait," you ask, "why is this usage different from the storage shown on the General remote page?"
+
+Good eye.
+
+* The **General Page** queries the *API* to show how much space your specific Rclone files are using.
+* The **Mount Page** queries the *Local Path*. Therefore, it reflects the total capacity and usage of the entire cloud account. For example, on Google Drive, this Mount status will include the space eaten up by your Google Photos and Gmail, whereas the General tab will only show your Drive files.
+
+### VFS Queue Monitoring
+
+<p align="center">
+<img width="1500" alt="VFS Queue" src="https://github.com/user-attachments/assets/675df481-52f5-4fd7-a759-4ba4266b1f26" />
+</p>
+
+Further down, you can monitor the **VFS Status**. When you drag and drop files into your mounted drive, Rclone does not upload them instantly. It places them into a queue based on your cache settings. This panel allows you to view that queue, reorder items, and manage the upload flow. (We will discuss VFS configurations in depth in a future section).
+
+---
+
+## 4. Editing Configuration
+
+If you decide later that you want to alter your mount destination, add a specific flag, or change a cache setting, you do not need to delete the remote.
+
+Click over to the **Configuration Tab**:
+
+<p align="center">
+<img height="500" alt="Configuration Tab" src="https://github.com/user-attachments/assets/619e31a7-4c48-4aae-a338-d3aaf0af3690" />
+</p>
+
+Here you will find your **Shared Configurations** (settings that apply to syncs and serves as well) and your specific **Mount Settings**. In this example, I have two profiles: `default` and `HomeWorks`.
+
+Let's edit the `HomeWorks` profile by pressing the blue **"Edit Settings"** button.
+
+<p align="center">
+<img height="500" alt="Edit Settings Modal" src="https://github.com/user-attachments/assets/0a31d896-dc07-45f0-8c27-974da4076b18" />
+</p>
+
+As you can see, this is the exact same interface as the Detailed Remote Add modal, minus the top icon bar. You can adjust your Source paths, Destination paths, and flags here.
+
+> [!WARNING]
+> **Applying Changes:** If you edit the destination, source, or mount flags while the remote is currently active, the changes will *not* apply immediately. RClone Manager will not aggressively kill your active connection. You must manually stop the mount and restart it for the new configurations to take effect.
+
+---
+
+### Related Documentation
+
+Now that your drive is mounted, you might want to automate some actual file transfers or configure caching.
+
+* [Sync and Transfer](https://github.com/Zarestia-Dev/rclone-manager/wiki/Sync-and-Transfer)
+* [Troubleshooting](https://github.com/Zarestia-Dev/rclone-manager/wiki/Troubleshooting)
