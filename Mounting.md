@@ -8,9 +8,9 @@ This guide will instruct you on how to attach, configure, and safely detach your
 
 * [Prerequisites (Read this first)](#%EF%B8%8F-prerequisites-the-reality-of-operating-systems)
 * [Configuring a Mount (Quick Method)](#1-configuring-a-mount-during-setup-quick-remote-modal)
-* [Configuring a Mount (Detailed / Advanced Method)](https://www.google.com/search?q=%232-detailed-remote-add-modal)
-* [Monitoring the Mount Status](https://www.google.com/search?q=%233-overview-mount-status)
-* [Editing an Existing Mount](https://www.google.com/search?q=%234-editing-configuration)
+* [Configuring a Mount (Detailed / Advanced Method)](#2-detailed-remote-add-modal)
+* [Monitoring the Mount Status](#3-overview-mount-status)
+* [Editing an Existing Mount](#4-editing-configuration)
 
 ---
 
