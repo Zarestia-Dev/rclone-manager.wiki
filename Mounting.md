@@ -111,7 +111,7 @@ When you edit a value here, an **Orange Icon Button** will appear next to the in
 
 Once your remote is successfully created and mounted, you will want to monitor it.
 
-Navigate to your remote's details page. On the top title bar, you will see a series of centered buttons. The "Home" icon is selected by default. Next to it is a slightly unusual icon—I call it the "Mount Icon" (it looks somewhat like an NFC symbol). Click it.
+Navigate to your remote's details page. On the top title bar, you will see a series of centered buttons. The "Home" icon is selected by default. Next to it is a slightly unusual icon, I call it the "Mount Icon" (it looks somewhat like an NFC symbol). Click it.
 
 <p align="center">
 <img height="500" alt="Mount Overview UI" src="https://github.com/user-attachments/assets/0d5973d1-12a1-403d-bbb0-68a64a16846c" />
